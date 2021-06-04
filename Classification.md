@@ -1,0 +1,23 @@
+**Author** : Jean-Sebastien GOUNOT
+
+### Summary :
+
+Classification tools aim to provide an accurate estimation of the species content based on one sample reads set, often associated with kmer comparison.
+
+### Reviews :
+
+* [Species classifier choice is a key consideration when analysing low-complexity food microbiome data](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0437-0)
+
+### Main tools :
+
+* [Kraken2](http://ccb.jhu.edu/software/kraken2/) ([paper 1](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1891-0), [paper 2](http://genomebiology.com/2014/15/3/R46)) and [Bracken](http://ccb.jhu.edu/software/bracken/) ([paper](https://peerj.com/articles/cs-104/))
+* [Metaphlan](https://huttenhower.sph.harvard.edu/metaphlan/) ([paper](https://doi.org/10.1101/2020.11.19.388223))
+* [Kaiju](https://github.com/bioinformatics-centre/kaiju) ([paper](https://www.nature.com/articles/ncomms11257))
+
+### See also :
+* [KrakenUniq](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1568-0) : Kraken using unique k-mer count.
+* [DeepMicrobes](https://academic.oup.com/nargab/article/2/1/lqaa009/5740226) : Classification using deep learning.
+
+***
+
+## Kraken / Bracken
