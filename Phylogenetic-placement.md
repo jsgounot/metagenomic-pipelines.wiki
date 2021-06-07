@@ -12,7 +12,9 @@ Phylogenetic placement / or identification of your MAGs.
 
 ## GTDBTk [`classify_wf`](https://ecogenomics.github.io/GTDBTk/commands/classify_wf.html)
 
-Use the GTDB database and pplacer to realize a careful placement of your sequences. Will also produce dereplication information using FastANI. 
+[Conda installation](https://ecogenomics.github.io/GTDBTk/installing/bioconda.html)
+
+Use the GTDB database and pplacer to realize a careful placement of your sequences. Will also produce dereplication information using FastANI. Need a [GTDB database](https://data.gtdb.ecogenomic.org/releases/) to work.
 
 ## Technical note
 
