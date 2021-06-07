@@ -28,3 +28,6 @@ Command line use for the r5 instance :
 gtdbtk classify_wf --genome_dir genomes/ --out_dir outdir/ --cpus 32 --pplacer_cpus 32 --extension fa
 ```
 
+## Post treatment
+
+I pushed some scripts which could be usefull for postprocessing analyses [here](https://github.com/jsgounot/BioScripts/tree/main/GTDBTk).
