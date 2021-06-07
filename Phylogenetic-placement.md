@@ -30,4 +30,4 @@ gtdbtk classify_wf --genome_dir genomes/ --out_dir outdir/ --cpus 32 --pplacer_c
 
 ## Post treatment
 
-I pushed some scripts which could be usefull for postprocessing analyses [here](https://github.com/jsgounot/BioScripts/tree/main/GTDBTk).
+I pushed some scripts which could be useful for post-processing analyses [here](https://github.com/jsgounot/BioScripts/tree/main/GTDBTk).
