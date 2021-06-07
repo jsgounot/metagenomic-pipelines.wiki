@@ -1,2 +1,1 @@
-ndsnfnds
-md;mf;sdmf;
+This documentation results from personal notes and should be used carefully. 
