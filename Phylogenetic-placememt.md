@@ -18,7 +18,7 @@ Use the GTDB database and pplacer to realize a careful placement of your sequenc
 
 This tool uses [pplacer](https://github.com/matsen/pplacer) with the GTDB database, which leads to a very good placement but also require a lot of memory to store the complete phylogenetic tree (around 160Gb). An option allows to bypass this memory requirement by using a scratch dir where the database will be saved on disk and used like RAM : This is **EXTREMELY** ineffective and should be avoid. If possible, just use a r5.8xlarge AWS instance (256Gb memory). 
 
-For very large MAGs set, since `classify_wf` is able to skip parts with pre-existing data, you can first run the pipeline with more cpus and less memory, stop the pipeline at the beginning the pplacer analysis and relaunch the pipeline with the r5 machine. This way, I'm able to process ~ 3,000 MAGs in 6 hours. For comparison, using the scratch dir, I stopped the pipeline after 48 hours during which only 1,200 MAGs were processed.
+For very large MAGs set, since `classify_wf` is able to skip parts with pre-existing data, you can first run the pipeline with more cpus and less memory, stop the pipeline at the beginning of the pplacer analysis and relaunch the pipeline with the r5 machine. This way, I'm able to process ~ 3,000 MAGs in 6 hours. For comparison, using the scratch dir, I stopped the pipeline after 48 hours during which only 1,200 MAGs were processed.
 
 Command line use for the r5 instance :
 
