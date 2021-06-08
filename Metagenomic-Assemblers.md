@@ -1,5 +1,6 @@
 ### Tools :
 
+* [OPERA_MS: Hybrid metagenomic assembler](https://github.com/CSB5/OPERA-MS) ([paper](https://www.nature.com/articles/s41587-019-0191-2))
 * [Raven: De novo genome assembler for long uncorrected reads](https://github.com/lbcb-sci/raven) 
 * [MetaVelvet-DL: a MetaVelvet deep learning extension for de novo metagenome assembly](http://www.dna.bio.keio.ac.jp/metavelvet-dl/) ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8171044/))
 
