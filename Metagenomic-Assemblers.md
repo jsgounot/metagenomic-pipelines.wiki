@@ -6,6 +6,7 @@
 * [MegaHit: Ultra-fast and memory-efficient NGS assembler](https://github.com/voutcn/megahit) ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/))
 * [MetaSpades: Versatile metagenomic assembler](https://github.com/ablab/spades) ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/))
 * [MetaFlye: Scalable long-read metagenome assembly](https://github.com/fenderglass/Flye) ([paper](https://www.nature.com/articles/s41592-020-00971-x))
+* [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
 
 ### Visualization
 
