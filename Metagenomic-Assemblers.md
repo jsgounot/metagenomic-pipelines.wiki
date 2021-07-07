@@ -1,4 +1,4 @@
-### Tools :
+## Tools :
 
 * [OPERA-MS: Hybrid metagenomic assembler](https://github.com/CSB5/OPERA-MS) ([paper](https://www.nature.com/articles/s41587-019-0191-2))
 * [Raven: De novo genome assembler for long uncorrected reads](https://github.com/lbcb-sci/raven) 
@@ -8,7 +8,7 @@
 * [MetaFlye: Scalable long-read metagenome assembly](https://github.com/fenderglass/Flye) ([paper](https://www.nature.com/articles/s41592-020-00971-x))
 * [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
 
-### Visualization
+## Visualization
 
 * [Bandage](https://github.com/rrwick/Bandage/wiki/Getting-started)
 
