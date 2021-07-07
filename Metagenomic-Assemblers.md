@@ -11,3 +11,7 @@
 ### Visualization
 
 * [Bandage](https://github.com/rrwick/Bandage/wiki/Getting-started)
+
+## Reference guided
+
+* [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
