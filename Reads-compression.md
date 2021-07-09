@@ -40,7 +40,7 @@ The fastest way is to simply use `cmp` or `zcmp` (this might be important since 
 Since the fastq file can have optional elements ([line3](https://en.wikipedia.org/wiki/FASTQ_format#Format)), two fastq files might bitwise differ using `cmp` but still bit the same. This is a potential output which can arise with Spring which remove the identifier after the `+`. One way to still compare them, which is computer expensive, is to do the comparison without this line :
 
 ```
-awk '(NR%4!=3)' < (gzip -dc read1.fastq.gz) | gzip > read1.awked.fastq.gz
-awk '(NR%4!=3)' < (gzip -dc read2.fastq.gz) | gzip > read2.awked.fastq.gz
+awk '(NR%4!=3)' <(gzip -dc read1.fastq.gz) | gzip > read1.awked.fastq.gz
+awk '(NR%4!=3)' <(gzip -dc read2.fastq.gz) | gzip > read2.awked.fastq.gz
 zcmp read1.awked.fastq.gz read2.awked.fastq.gz
 ```
