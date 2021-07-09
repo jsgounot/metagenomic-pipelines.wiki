@@ -36,6 +36,7 @@ Several aspects:
 ### **Not** tested tools :
 
 * [LFastqC](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224806) [github](https://github.uconn.edu/sya12005/LFastqC)
+* [MZPAQ](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6547476/)
 
 ### Comparing two fastq
 
