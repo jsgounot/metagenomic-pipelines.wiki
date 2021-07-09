@@ -14,7 +14,7 @@ Several aspects:
 
 ### Reviews :
 
-* [this (old) subject on biostar](https://www.biostars.org/p/163645/)
+* [This (old) subject on biostar](https://www.biostars.org/p/163645/)
 
 ### Tested tools :
 
@@ -30,8 +30,8 @@ Several aspects:
 
 #### [Spring](https://github.com/shubhamchandak94/Spring) **[looks good]**
 
-- fulfill almost everything
-- have a conda repository
+- Fulfill almost everything
+- Have a conda repository
 
 ### **Not** tested tools :
 
