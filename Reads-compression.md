@@ -33,6 +33,10 @@ Several aspects:
 - fulfill almost everything
 - have a conda repository
 
+### **Not** tested tools :
+
+* [LFastqC](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224806) [github](https://github.uconn.edu/sya12005/LFastqC)
+
 ### Comparing two fastq
 
 The fastest way is to simply use `cmp` or `zcmp` (this might be important since two compressions of the same file with different compression levels can lead to difference with `cmp`). Note that both of your files must be ordered in the same way, which mean that the order must be conserved.
