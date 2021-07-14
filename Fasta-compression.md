@@ -20,7 +20,7 @@ Gzip compression level 9 has been used.
 
 ### Code 
 
-Fast compression of all fasta within a directory with [parallel](http://manpages.ubuntu.com/manpages/artful/man1/parallel.1.html) and [pigz](https://zlib.net/pigz/) with 16 cores:
+Fast 2bit compression of all fasta within a directory with [parallel](http://manpages.ubuntu.com/manpages/artful/man1/parallel.1.html) and [pigz](https://zlib.net/pigz/) with 16 cores:
 
 ```
 ls -1 yourdir/*.fa | parallel --jobs 16 --max-args 1 faToTwoBit {1} {1}.2bit
