@@ -28,7 +28,7 @@ Several aspects:
 - Private code and ALAPY no longer exist
 - Free version is limited to one instance running at one time
 
-#### [Spring](https://github.com/shubhamchandak94/Spring) **[looks good]**
+#### [Spring](https://github.com/shubhamchandak94/Spring) **[looks good](https://github.com/jsgounot/BioScripts/tree/main/SpringCompression)**
 
 - Fulfill almost everything
 - Have a conda repository
