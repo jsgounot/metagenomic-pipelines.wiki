@@ -19,7 +19,6 @@
 ### Gut
 
 * [Cazy database](http://www.cazy.org/): Database dedicated to the display and analysis of genomic, structural and biochemical information on Carbohydrate-Active Enzymes (CAZymes)
-* 
 
 ### Taxonomy
 
