@@ -24,3 +24,7 @@
 
 * [Kaiju](https://github.com/bioinformatics-centre/kaiju)
 * [RDP](https://rdp.cme.msu.edu/tutorials/classifier/classifer_cover_page.html): For 16S sequencing with [dada2](http://benjjneb.github.io/dada2/assign.html)
+
+### Binning
+
+* [VAMB](https://github.com/RasmussenLab/vamb): Improved metagenome binning and assembly using deep variational autoencoder ([paper](https://www.nature.com/articles/s41587-020-00777-4))
