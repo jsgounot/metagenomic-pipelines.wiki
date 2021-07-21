@@ -2,7 +2,12 @@
 
 ### Summary :
 
-Functional pathway analysis based on protein / genes orthologs **or** reads mapping. While some database can be used in both way, for example on can blast MAGs or map reads against the KEGG gene database, some methods such as Humann3 are reads only, and other genes annotations methods outputs pathway annotations.
+Functional pathway analysis based on protein / genes orthologs **or** reads mapping. Some database can be used in both ways (for example one can blast MAGs or map reads against the KEGG gene database). Some methods such as Humann3 are reads only. A more classical way is to annotate your genome / MAGs and use annotations output as proxy for pathway reconstruction.
+
+Note that there are several database:
+* [KEGG pathway](https://www.genome.jp/kegg/) [**KO** identifier] which is the most common but is not free anymore
+* [MetaCyc pathway](https://metacyc.org/) [**EC** identifier]: MetaCyc is a curated database of experimentally elucidated metabolic pathways from all domains of life
+* [SEED subsystem](https://www.theseed.org/wiki/SEED_Viewer_Manual/Subsystems) [**FIG** identifier]
 
 ### KEGG analysis
 
@@ -22,10 +27,26 @@ r = list(REST.kegg_find("genes", "ptr"))
 **Tools linked to reads mapping**:
 * [RAPSearch](https://github.com/zhaoyanswill/RAPSearch2) used to look against KEGG database [[see here](https://www.nature.com/articles/s41586-021-03663-4)] - Reads mapping againt the genes database.
 * [MicrobeCensus](https://github.com/snayfach/MicrobeCensus) used to adjust KEGG results for average genome size [[see here](https://www.nature.com/articles/s41586-021-03663-4)] for reads mapping approach.
+
+**Tools linked to KO results analysis**:
 * [mRoast](https://rdrr.io/bioc/limma/man/roast.html): Differential abundance of KOs was further summarized at the module and pathway levels using (lima - R package)
 * **[FuncTree](https://bioviz.tokyo/functree/)** [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0126967): Looks really nice to use, project a tree based on KEGG results.
-* [clusterProfiler 4.0](https://www.sciencedirect.com/science/article/pii/S2666675821000667): A universal enrichment tool for interpreting omics data [github](https://github.com/YuLab-SMU/clusterProfiler)
+* [clusterProfiler 4.0](https://www.sciencedirect.com/science/article/pii/S2666675821000667): A universal enrichment tool for interpreting omics data ([github](https://github.com/YuLab-SMU/clusterProfiler))
 
-### Reads methods:
+### Reads based methods:
 
-Otherways is to use different functional database to map data, such as [RAST]
+* [Humann3](https://huttenhower.sph.harvard.edu/humann/) [github](https://github.com/biobakery/humann) which [can be used later](https://forum.biobakery.org/t/maaslin2-with-metagenome-inference/2050) with [Maaslin2](https://github.com/biobakery/Maaslin2)
+* MH is currently working on a H3 version which is faster with up-to-date database.
+
+### Annotations based methods:
+
+A list of tools I used to annotate genomes and further extract annotations:
+* [RAST](https://docs.patricbrc.org/cli_tutorial/rasttk_getting_started.html) from patric toolkit. This is the same team which run [ModelSeed](https://modelseed.org/), however MS is a web-service only tool.
+* [Prokka](https://github.com/tseemann/prokka) is a simple and fast genome annotation software which gave (not all the time) pathway annotations.
+
+Not very convincing tools:
+* [enrichM](https://github.com/geronimp/enrichM) but is [bugged](https://github.com/geronimp/enrichM/issues/125)
+* [gapseq](https://github.com/jotech/gapseq) : Take 4 hours to run the pipeline on one single MAG
+* [carveme](https://github.com/cdanielmachado/carveme) : [Need to use](https://carveme.readthedocs.io/en/latest/usage.html) the [IBM academic initiative](https://academic.ibm.com/a2mt/email-auth) to use this ([CPLEX](https://www.ibm.com/docs/en/icos/12.7.1.0?topic=cplex-setting-up-python-api))
+
+Results can be further refined using [MinPath](https://github.com/mgtools/MinPath). For all tools, be sure to verify whether complete of partial pathways are reported. For example, MinPath does report both complete **and partial** pathways.
