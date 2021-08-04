@@ -30,7 +30,7 @@ r = list(REST.kegg_find("genes", "ptr"))
 
 **Tools linked to KO results analysis**:
 * [mRoast](https://rdrr.io/bioc/limma/man/roast.html): Differential abundance of KOs was further summarized at the module and pathway levels using (lima - R package)
-* **[FuncTree](https://bioviz.tokyo/functree/)** [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0126967): Looks really nice to use, project a tree based on KEGG results.
+* **[FuncTree](https://bioviz.tokyo/functree/)** [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0126967): Looks really nice to use, project a tree based on KEGG results. I've found a way (to finish) to use humann results in the same way based on metacyc hierarchy data.
 * [clusterProfiler 4.0](https://www.sciencedirect.com/science/article/pii/S2666675821000667): A universal enrichment tool for interpreting omics data ([github](https://github.com/YuLab-SMU/clusterProfiler))
 
 ### Reads based methods:
