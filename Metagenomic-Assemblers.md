@@ -7,6 +7,7 @@
 * [MetaSpades: Versatile metagenomic assembler](https://github.com/ablab/spades) ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/))
 * [MetaFlye: Scalable long-read metagenome assembly](https://github.com/fenderglass/Flye) ([paper](https://www.nature.com/articles/s41592-020-00971-x))
 * [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
+* [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
 
 ## Visualization
 
