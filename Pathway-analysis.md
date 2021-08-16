@@ -49,4 +49,7 @@ Not very convincing tools:
 * [gapseq](https://github.com/jotech/gapseq) : Take 4 hours to run the pipeline on one single MAG
 * [carveme](https://github.com/cdanielmachado/carveme) : [Need to use](https://carveme.readthedocs.io/en/latest/usage.html) the [IBM academic initiative](https://academic.ibm.com/a2mt/email-auth) to use this ([CPLEX](https://www.ibm.com/docs/en/icos/12.7.1.0?topic=cplex-setting-up-python-api))
 
-Results can be further refined using [MinPath](https://github.com/mgtools/MinPath). For all tools, be sure to verify whether complete of partial pathways are reported. For example, MinPath does report both complete **and partial** pathways.
+### Post prediction tools:
+
+* Results can be further refined using [MinPath](https://github.com/mgtools/MinPath). For all tools, be sure to verify whether complete of partial pathways are reported. For example, MinPath does report both complete **and partial** pathways.
+* [mlLGPR](https://github.com/hallamlab/mlLGPR): multi-label Logistic reGression for Pathway pRediction
