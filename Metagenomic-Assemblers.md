@@ -16,3 +16,9 @@
 ## Reference guided
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
+
+## Bins examination
+
+* [CheckM](https://ecogenomics.github.io/CheckM/): By far the most but based one pplacer and therefore consume a lot of memory (40Gb).
+* [CheckV](https://www.nature.com/articles/s41587-020-00774-7): Same than checkM but for viral sequences.
+* [Busco](https://busco.ezlab.org/): One of the alternative of CheckM. Pro: Faster (based one HMM), works with eucaryote (not always usefull) and still updated. Con: Strange results ([here](https://gitlab.com/ezlab/busco/-/issues/378) and [here](https://gitlab.com/ezlab/busco/-/issues/335) for example), I tried running some samples with it and the output does not like to match with the general summary provided. I will stay with CheckM for now.
