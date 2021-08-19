@@ -1,4 +1,4 @@
-## Tools :
+## Tools
 
 * [OPERA-MS: Hybrid metagenomic assembler](https://github.com/CSB5/OPERA-MS) ([paper](https://www.nature.com/articles/s41587-019-0191-2))
 * [Raven: De novo genome assembler for long uncorrected reads](https://github.com/lbcb-sci/raven) 
