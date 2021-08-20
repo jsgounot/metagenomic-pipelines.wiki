@@ -2,6 +2,7 @@
 
 * [Random Forest Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html): Can be used to identify variations between two conditions, for example with abundance vaklues (but you need to identify features first ? [ALDEx2](https://bioconductor.org/packages/release/bioc/html/ALDEx2.html)) [[see here](https://www.nature.com/articles/s41586-021-03663-4)]
 * [Aldex2](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0067019): ANOVA-Like Differential Expression (ALDEx) Analysis for Mixed Population RNA-Seq
+- [pvclust](https://github.com/shimo-lab/pvclust): An R package for hierarchical clustering with p-values
 
 ### R packages
 
