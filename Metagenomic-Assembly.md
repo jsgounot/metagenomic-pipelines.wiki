@@ -9,6 +9,11 @@
 * [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
 
+## Pipelines
+
+* [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
+* [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
+
 ## Visualization
 
 * [Bandage](https://github.com/rrwick/Bandage/wiki/Getting-started)
