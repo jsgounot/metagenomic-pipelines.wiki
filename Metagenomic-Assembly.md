@@ -8,10 +8,14 @@
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x))
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
+
+## Kind of related tools
+
 * [rust-mdbg](https://github.com/ekimb/rust-mdbg): Minimizer-space de Bruijn graphs (mdBG) for whole-genome assembly ([paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447586v1))
 
 ## Pipelines
 
+* [home made](https://github.com/jsgounot/BioScripts/tree/main/MetaAssembly): My own pipelines 
 * [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 
