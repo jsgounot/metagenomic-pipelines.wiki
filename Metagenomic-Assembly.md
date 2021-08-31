@@ -8,6 +8,7 @@
 * [MetaFlye: Scalable long-read metagenome assembly](https://github.com/fenderglass/Flye) ([paper](https://www.nature.com/articles/s41592-020-00971-x))
 * [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
+* [rust-mdbg](https://github.com/ekimb/rust-mdbg): Minimizer-space de Bruijn graphs (mdBG) for whole-genome assembly ([paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447586v1))
 
 ## Pipelines
 
