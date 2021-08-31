@@ -44,6 +44,10 @@
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 - [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
 
-## Related studies and documentation
+## Assemblers related studies and documentations
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
+
+## Binning related studies and documentations
+
+* [Metagenomes Binning Using Proximity-Ligation Data](https://link.springer.com/protocol/10.1007%2F978-1-0716-1390-0_8)
