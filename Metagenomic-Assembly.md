@@ -12,16 +12,11 @@
 
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
 
-## Kind of related tools
+## Assemblers related tools
 
 * [rust-mdbg](https://github.com/ekimb/rust-mdbg): Minimizer-space de Bruijn graphs (mdBG) for whole-genome assembly ([paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447586v1))
-* [coronaSPAdes](https://pubmed.ncbi.nlm.nih.gov/34406356/): from biosynthetic gene clusters to RNA viral assemblies 
-
-## Pipelines
-
-* [home made](https://github.com/jsgounot/BioScripts/tree/main/MetaAssembly): My own pipelines 
-* [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
-* [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
+* [coronaSPAdes](https://pubmed.ncbi.nlm.nih.gov/34406356/): from biosynthetic gene clusters to RNA viral assemblies
+* [quickmerge](https://github.com/mahulchak/quickmerge): A simple and fast metassembler and assembly gap filler designed for long molecule based assemblies.
 
 ## Visualization
 
@@ -31,8 +26,24 @@
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
 
+## Binning
+
+* [MetaBat2](https://bitbucket.org/berkeleylab/metabat/src/master/): an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662567/))
+* [MaxBin2](https://sourceforge.net/projects/maxbin/): An automatic tool for binning metagenomics sequences  ([paper](https://academic.oup.com/bioinformatics/article/32/4/605/1744462))
+* [Concoct](https://github.com/BinPro/CONCOCT): Binning metagenomic contigs by coverage and composition ([paper](https://www.nature.com/articles/nmeth.3103))
+* [VAMB](https://github.com/RasmussenLab/vamb): Variational autoencoder for metagenomic binning
+
+**Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
+
 ## Bins examination
 
 * [CheckM](https://ecogenomics.github.io/CheckM/): By far the most but based one pplacer and therefore consume a lot of memory (40Gb).
 * [CheckV](https://www.nature.com/articles/s41587-020-00774-7): Same than checkM but for viral sequences.
 * [Busco](https://busco.ezlab.org/): One of the alternative of CheckM. Pro: Faster (based one HMM), works with eucaryote (not always usefull) and still updated. Con: Strange results ([here](https://gitlab.com/ezlab/busco/-/issues/378) and [here](https://gitlab.com/ezlab/busco/-/issues/335) for example), I tried running some samples with it and the output does not like to match with the general summary provided. I will stay with CheckM for now.
+
+## Pipelines
+
+* [home made](https://github.com/jsgounot/BioScripts/tree/main/MetaAssembly): My own pipelines 
+* [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
+* [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
+- [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
