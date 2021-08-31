@@ -1,12 +1,15 @@
-## Tools
+## Assemblers
 
-* [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2))
-* [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads
-* [MetaVelvet-DL](http://www.dna.bio.keio.ac.jp/metavelvet-dl/): a MetaVelvet deep learning extension for de novo metagenome assembly ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8171044/))
-* [MegaHit](https://github.com/voutcn/megahit): Ultra-fast and memory-efficient NGS assembler ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/))
-* [MetaSpades](https://github.com/ablab/spades): Versatile metagenomic assembler ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/))
-* [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x))
-* [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass
+* [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2)) [**HY**]
+* [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads [**LR**]
+* [MetaVelvetL](http://metavelvet.dna.bio.keio.ac.jp/): An extension of Velvet assembler to de novo metagenomic assembly 
+* [MegaHit](https://github.com/voutcn/megahit): Ultra-fast and memory-efficient NGS assembler ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/)) [**SR**]
+* [MetaSpades](https://github.com/ablab/spades): Versatile metagenomic assembler ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/)) [**SR**, **HY**]
+* [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
+* [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
+
+## Scaffolders
+
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
 
 ## Kind of related tools
@@ -24,7 +27,7 @@
 
 * [Bandage](https://github.com/rrwick/Bandage/wiki/Getting-started)
 
-## Reference guided
+## Reference guided studies
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
 
