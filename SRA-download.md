@@ -1,4 +1,4 @@
-## Simple way to retrieve fastq file directly
+## Simple way to retrieve fastq files directly
 
 1. Download [fqq](https://github.com/pachterlab/ffq)
 2. One the SRA website, search for you runs and retrieve accession list (`send to / File / accession list`)
@@ -10,7 +10,7 @@ ffq -o [JSON_PATH] [SRRS]
 
 4. Download all reads using [axel](https://github.com/axel-download-accelerator/axel) and a simple python script
 
-```
+```python3
 import json
 import sys, os
 
