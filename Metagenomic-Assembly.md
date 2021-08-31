@@ -1,12 +1,12 @@
 ## Tools
 
-* [OPERA-MS: Hybrid metagenomic assembler](https://github.com/CSB5/OPERA-MS) ([paper](https://www.nature.com/articles/s41587-019-0191-2))
-* [Raven: De novo genome assembler for long uncorrected reads](https://github.com/lbcb-sci/raven) 
-* [MetaVelvet-DL: a MetaVelvet deep learning extension for de novo metagenome assembly](http://www.dna.bio.keio.ac.jp/metavelvet-dl/) ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8171044/))
-* [MegaHit: Ultra-fast and memory-efficient NGS assembler](https://github.com/voutcn/megahit) ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/))
-* [MetaSpades: Versatile metagenomic assembler](https://github.com/ablab/spades) ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/))
-* [MetaFlye: Scalable long-read metagenome assembly](https://github.com/fenderglass/Flye) ([paper](https://www.nature.com/articles/s41592-020-00971-x))
-* [MetaCompass: Reference-based Assembly Using MetaCompass](https://github.com/marbl/MetaCompass/wiki)
+* [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2))
+* [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads
+* [MetaVelvet-DL](http://www.dna.bio.keio.ac.jp/metavelvet-dl/): a MetaVelvet deep learning extension for de novo metagenome assembly ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8171044/))
+* [MegaHit](https://github.com/voutcn/megahit): Ultra-fast and memory-efficient NGS assembler ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/))
+* [MetaSpades](https://github.com/ablab/spades): Versatile metagenomic assembler ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/))
+* [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x))
+* [MetaCompas](https://github.com/marbl/MetaCompass/wiki)s: Reference-based Assembly Using MetaCompass
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
 * [rust-mdbg](https://github.com/ekimb/rust-mdbg): Minimizer-space de Bruijn graphs (mdBG) for whole-genome assembly ([paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447586v1))
 
