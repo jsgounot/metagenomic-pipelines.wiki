@@ -2,7 +2,7 @@
 
 * [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2)) [**HY**]
 * [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads [**LR**]
-* [MetaVelvetL](http://metavelvet.dna.bio.keio.ac.jp/): An extension of Velvet assembler to de novo metagenomic assembly 
+* [MetaVelvet](http://metavelvet.dna.bio.keio.ac.jp/): An extension of Velvet assembler to de novo metagenomic assembly 
 * [MegaHit](https://github.com/voutcn/megahit): Ultra-fast and memory-efficient NGS assembler ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/)) [**SR**]
 * [MetaSpades](https://github.com/ablab/spades): Versatile metagenomic assembler ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/)) [**SR**, **HY**]
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
