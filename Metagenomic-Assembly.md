@@ -12,6 +12,7 @@
 ## Kind of related tools
 
 * [rust-mdbg](https://github.com/ekimb/rust-mdbg): Minimizer-space de Bruijn graphs (mdBG) for whole-genome assembly ([paper](https://www.biorxiv.org/content/10.1101/2021.06.09.447586v1))
+* [coronaSPAdes](https://pubmed.ncbi.nlm.nih.gov/34406356/): from biosynthetic gene clusters to RNA viral assemblies 
 
 ## Pipelines
 
