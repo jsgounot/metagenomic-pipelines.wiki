@@ -18,13 +18,9 @@
 * [coronaSPAdes](https://pubmed.ncbi.nlm.nih.gov/34406356/): from biosynthetic gene clusters to RNA viral assemblies
 * [quickmerge](https://github.com/mahulchak/quickmerge): A simple and fast metassembler and assembly gap filler designed for long molecule based assemblies.
 
-## Visualization
+## Assemblies graph visualization
 
 * [Bandage](https://github.com/rrwick/Bandage/wiki/Getting-started)
-
-## Reference guided studies
-
-* [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
 
 ## Binning
 
@@ -47,3 +43,7 @@
 * [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 - [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
+
+## Related studies and documentation
+
+* [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
