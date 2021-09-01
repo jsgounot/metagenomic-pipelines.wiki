@@ -8,7 +8,7 @@
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
 
-## Isolate assemblers as part of an assembly pipeline
+## Isolate assemblers as part of a metagenome assembly pipeline
 
 Tools which can be used after identification of reads specific to one bin for example (like what does [metaLAS](https://github.com/SeanChenHCY/metaLAS))
 
