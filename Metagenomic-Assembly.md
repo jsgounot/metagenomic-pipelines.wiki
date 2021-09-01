@@ -8,6 +8,13 @@
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
 
+## Isolate assemblers as part of an assembly pipeline
+
+Tools which can be used after identification of reads specific to one bin for example (like what does [metaLAS](https://github.com/SeanChenHCY/metaLAS))
+
+* [Unicycler](https://github.com/rrwick/Unicycler): hybrid assembly pipeline for bacterial genomes (**but should use Trycycler instead**)
+* [Trycycler](https://github.com/rrwick/Trycycler):  A tool for generating consensus long-read assemblies for bacterial genomes 
+
 ## Scaffolders
 
 * [MetaCarvel](https://github.com/marbl/MetaCarvel): linking assembly graph motifs to biological variants ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1791-3))
