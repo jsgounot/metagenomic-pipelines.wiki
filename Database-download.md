@@ -1,3 +1,5 @@
+# SRA
+
 ## Simple way to retrieve fastq files directly
 
 1. Download [fqq](https://github.com/pachterlab/ffq)
@@ -41,3 +43,13 @@ for srrid, srrinfo in jdata.items():
 ## The other way
 
 Using [sra toolkits](https://github.com/ncbi/sra-tools) and fasterq-dump.
+
+# NCBI
+
+[ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): Scripts to download genomes from the NCBI FTP servers.
+
+Example:
+
+```
+ncbi-genome-download --genera "Streptomyces coelicolor" bacteria
+```
