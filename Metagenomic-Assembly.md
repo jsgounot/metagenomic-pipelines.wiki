@@ -62,3 +62,4 @@ Tools which can be used after identification of reads specific to one bin for ex
 ## Binning related studies and documentations
 
 * [Metagenomes Binning Using Proximity-Ligation Data](https://link.springer.com/protocol/10.1007%2F978-1-0716-1390-0_8)
+* [Why genome completeness and contamination estimates are more complicated than you think](https://microbe.net/2017/12/13/why-genome-completeness-and-contamination-estimates-are-more-complicated-than-you-think/)
