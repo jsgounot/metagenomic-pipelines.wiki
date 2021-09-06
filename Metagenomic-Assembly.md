@@ -14,6 +14,7 @@
 * [MetaSpades](https://github.com/ablab/spades): Versatile metagenomic assembler ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5411777/)) [**SR**, **HY**]
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
+* [MetaIDBA](https://github.com/loneknightpy/idba): IDBA is the basic iterative de Bruijn graph assembler for second-generation sequencing reads. [**SR**]
 
 ## Isolate assemblers as part of a metagenome assembly pipeline
 
