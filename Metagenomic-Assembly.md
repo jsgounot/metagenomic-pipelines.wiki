@@ -46,7 +46,9 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
-These other binning softwares are not really used but I put them for record:
+## Old binning tools
+
+These other binning softwares are not really used but I put them for the record
 
 * [MetaWatt](https://sourceforge.net/p/metawatt/wiki/Home/)
 * [d2SBin](https://github.com/kunWangkun/d2SBin): Improving the binning of metagenomic contigs on d2S oligonucleotide frequency dissimilarity ([paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1835-1))
