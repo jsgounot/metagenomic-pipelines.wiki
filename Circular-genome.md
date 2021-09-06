@@ -8,6 +8,7 @@ Check whether a genome is circular or not.
 
 * [Circlator](https://github.com/sanger-pathogens/circlator): A full time assembler
 * [Simple-Circularise](https://github.com/Kzra/Simple-Circularise): This one seems way faster
+* [Flye](https://github.com/fenderglass/Flye) provides this information after assembly.
 
 I tried `Simple-Circularise` but output result is not really convincing, not sure how efficient is this tool.
 
