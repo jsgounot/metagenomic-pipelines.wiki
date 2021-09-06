@@ -46,6 +46,14 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
+These other binning softwares are not really used but I put them for record:
+
+* [MetaWatt](https://sourceforge.net/p/metawatt/wiki/Home/)
+* [d2SBin](https://github.com/kunWangkun/d2SBin): Improving the binning of metagenomic contigs on d2S oligonucleotide frequency dissimilarity ([paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1835-1))
+* [GroopM](https://github.com/Ecogenomics/GroopM): Ecogenomics metagenomic binning suite
+* [MyCC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4828714/)
+* [LikelyBin](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2765972/)
+
 ## Bins examination
 
 * [CheckM](https://ecogenomics.github.io/CheckM/): By far the most but based one pplacer and therefore consume a lot of memory (40Gb) ([how it works](https://onestopdataanalysis.com/checkm-completeness-contamination/)).
