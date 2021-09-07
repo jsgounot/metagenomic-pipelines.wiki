@@ -1,9 +1,15 @@
 ## Pipelines
 
+Order is irrelevant
+
 * [home made](https://github.com/jsgounot/BioScripts/tree/main/MetaAssembly): My own pipelines 
 * [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 * [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
+* [Atlas](https://github.com/metagenome-atlas/atlas): https://github.com/metagenome-atlas/atlas
+* [SqueezeMeta](https://github.com/jtamames/SqueezeMeta): A complete pipeline for metagenomic analysis 
+* [Sunbeam](https://github.com/sunbeam-labs/sunbeam): A robust, extensible metagenomics pipeline 
+* []
 
 ## Assemblers
 
@@ -62,13 +68,19 @@ These other binning softwares are not really used but I put them for the record
 * [CheckV](https://www.nature.com/articles/s41587-020-00774-7): Same than checkM but for viral sequences.
 * [Busco](https://busco.ezlab.org/): One of the alternative of CheckM. Pro: Faster (based one HMM), works with eucaryote (not always usefull) and still updated. Con: Strange results ([here](https://gitlab.com/ezlab/busco/-/issues/378) and [here](https://gitlab.com/ezlab/busco/-/issues/335) for example), I tried running some samples with it and the output does not like to match with the general summary provided. I will stay with CheckM for now.
 
+## Datatest and comparison studies
+
+* [CAMI](https://www.microbiome-cosi.org/cami): Critical Assessment of Metagenome Annotation 
+* [CAMISIM](https://github.com/CAMI-challenge/CAMISIM): Simulating metagenomes and microbial communities 
+
 ## Dereplication
 
 * [Drep](https://github.com/MrOlm/drep): Rapid comparison and dereplication of genomes 
 
-## Assemblers related studies and documentations
+## Assemblers related tools, studies and documentations
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
+* [Exploring neighborhoods in large metagenome assembly graphs using spacegraphcats reveals hidden sequence diversity](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-02066-4) [[github:spacegraphcats](https://github.com/spacegraphcats/spacegraphcats)]
 
 ## Binning related studies and documentations
 
