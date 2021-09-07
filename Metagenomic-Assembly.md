@@ -6,7 +6,7 @@ Order is irrelevant
 * [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 * [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
-* [Atlas](https://github.com/metagenome-atlas/atlas): https://github.com/metagenome-atlas/atlas
+* [Atlas](https://github.com/metagenome-atlas/atlas): Three commands to start analyzing your metagenome data 
 * [SqueezeMeta](https://github.com/jtamames/SqueezeMeta): A complete pipeline for metagenomic analysis 
 * [Sunbeam](https://github.com/sunbeam-labs/sunbeam): A robust, extensible metagenomics pipeline
 * [nf-core/mag](https://github.com/nf-core/mag):  Assembly and binning of metagenomes (with nextflow)
