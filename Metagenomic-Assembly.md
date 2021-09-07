@@ -8,8 +8,7 @@ Order is irrelevant
 * [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
 * [Atlas](https://github.com/metagenome-atlas/atlas): https://github.com/metagenome-atlas/atlas
 * [SqueezeMeta](https://github.com/jtamames/SqueezeMeta): A complete pipeline for metagenomic analysis 
-* [Sunbeam](https://github.com/sunbeam-labs/sunbeam): A robust, extensible metagenomics pipeline 
-* []
+* [Sunbeam](https://github.com/sunbeam-labs/sunbeam): A robust, extensible metagenomics pipeline
 
 ## Assemblers
 
