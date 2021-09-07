@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Phylogenetic placement / or identification of your MAGs.
 
 ### Main tools :
