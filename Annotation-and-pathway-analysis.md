@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Functional pathway analysis based on protein / genes orthologs **or** reads mapping. Some database can be used in both ways (for example one can blast MAGs or map reads against the KEGG gene database). Some methods such as Humann3 are reads only. A more classical way is to annotate your genome / MAGs and use annotations output as proxy for pathway reconstruction.
 
 Note that there are several database:
