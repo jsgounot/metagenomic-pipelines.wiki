@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Classification tools aim to provide an accurate estimation of the species content based on one sample reads set, often associated with kmer comparison.
 
 ### Reviews :
