@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Fasta file compression for storage purpose. Three main options:
 * Raw fasta without compression
 * Gzipped fasta
