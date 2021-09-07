@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Reads compression for storage. I need a tool which allows better compression that gzip.
 
 Several aspects:
