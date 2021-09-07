@@ -40,9 +40,11 @@ r = list(REST.kegg_find("genes", "ptr"))
 
 ### Annotations based methods:
 
-A list of tools I used to annotate genomes and further extract annotations:
+Potential tools or pipelines:
 * [RAST](https://docs.patricbrc.org/cli_tutorial/rasttk_getting_started.html) from patric toolkit. This is the same team which run [ModelSeed](https://modelseed.org/), however MS is a web-service only tool.
 * [Prokka](https://github.com/tseemann/prokka) is a simple and fast genome annotation software which gave (not all the time) pathway annotations.
+* [DRAM](https://github.com/shafferm/DRAM): A tool for the annotation and curation of function for microbial and viral genomes 
+* [MetaEuk](https://github.com/soedinglab/metaeuk): Sensitive, high-throughput gene discovery and annotation for large-scale eukaryotic metagenomics 
 
 Not very convincing tools:
 * [enrichM](https://github.com/geronimp/enrichM) but is [bugged](https://github.com/geronimp/enrichM/issues/125)
