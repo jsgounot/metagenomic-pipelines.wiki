@@ -1,6 +1,6 @@
 Reads compression for storage. I need a tool which allows better compression that gzip.
 
-Several aspects:
+Several aspects to consider:
 * Speed and compression rate
 * Lossless option
 * Reliable tool
