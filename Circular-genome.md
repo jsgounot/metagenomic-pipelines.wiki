@@ -1,7 +1,3 @@
-**Author** : Jean-Sebastien GOUNOT
-
-### Summary :
-
 Check whether a genome is circular or not.
 
 ### Potential tools :
