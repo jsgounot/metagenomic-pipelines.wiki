@@ -11,7 +11,10 @@ Check whether a genome is circular or not.
 * [Flye](https://github.com/fenderglass/Flye) provides this information after assembly
 * [VRCA](https://github.com/alexcritschristoph/VRCA): ViRal and Circular content from metAgenomes
 
-I tried `Simple-Circularise` but output result is not really convincing, not sure how efficient is this tool.
+### Personal notes 
+
+- I tried `Simple-Circularise` but output result is not really convincing, not sure how efficient is this tool
+- `VRCA` runs well and is quite fast but I don't know of results quality
 
 ### Potential methods :
 
