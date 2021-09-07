@@ -9,6 +9,7 @@ Order is irrelevant
 * [Atlas](https://github.com/metagenome-atlas/atlas): https://github.com/metagenome-atlas/atlas
 * [SqueezeMeta](https://github.com/jtamames/SqueezeMeta): A complete pipeline for metagenomic analysis 
 * [Sunbeam](https://github.com/sunbeam-labs/sunbeam): A robust, extensible metagenomics pipeline
+* [nf-core/mag](https://github.com/nf-core/mag):  Assembly and binning of metagenomes (with nextflow)
 
 ## Assemblers
 
