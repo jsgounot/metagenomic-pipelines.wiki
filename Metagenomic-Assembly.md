@@ -48,7 +48,7 @@ Tools which can be used after identification of reads specific to one bin for ex
 * [MetaBat2](https://bitbucket.org/berkeleylab/metabat/src/master/): an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662567/))
 * [MaxBin2](https://sourceforge.net/projects/maxbin/): An automatic tool for binning metagenomics sequences  ([paper](https://academic.oup.com/bioinformatics/article/32/4/605/1744462))
 * [Concoct](https://github.com/BinPro/CONCOCT): Binning metagenomic contigs by coverage and composition ([paper](https://www.nature.com/articles/nmeth.3103))
-* [VAMB](https://github.com/RasmussenLab/vamb): Variational autoencoder for metagenomic binning
+* [VAMB](https://github.com/RasmussenLab/vamb): Variational autoencoder for metagenomic binning ([paper](https://www.nature.com/articles/s41587-020-00777-4))
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
