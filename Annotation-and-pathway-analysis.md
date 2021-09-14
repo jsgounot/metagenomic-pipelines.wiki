@@ -52,6 +52,10 @@ Not very convincing tools:
 * Results can be further refined using [MinPath](https://github.com/mgtools/MinPath). For all tools, be sure to verify whether complete of partial pathways are reported. For example, MinPath does report both complete **and partial** pathways.
 * [mlLGPR](https://github.com/hallamlab/mlLGPR): multi-label Logistic reGression for Pathway pRediction
 
+### Auxotrophies identification
+
+* [AuxoFind](https://github.com/yseif/AuxoFind): A COBRApy application for the prediction of nutrient requirements using a list of absent/disrupted genes.
+
 ### Other reading
 
 * [A Parsimony Approach to Biological Pathway Reconstruction/Inference for Genomes and Metagenomes](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465)
