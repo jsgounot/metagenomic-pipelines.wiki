@@ -42,6 +42,8 @@ CSS is based on the assumption that the count distributions in each sample are e
 
 Source: [Comparison of normalization methods for the analysis of metagenomic gene abundance data](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-018-4637-6)
 
+Our first contribution is a novel normalization technique, the cumulative sum scaling (CSS) normalization, which corrects the bias in the assessment of differential abundance introduced by total-sum normalization (TSS), the most commonly used approach. TSS normalizes count data by dividing feature read counts by the total number of reads in each sample, i.e., converts feature counts to appropriately scaled ratios. TSS has been shown to incorrectly bias differential abundance estimates in RNAseq data derived through high-throughput technologies15, 16 since a few measurements (e.g., taxa or genes) are sampled preferentially as sequencing yield increases, and have an undue influence on normalized counts.
+
 Original paper: [Differential abundance analysis for microbial marker-gene surveys](https://www.nature.com/articles/nmeth.2658)
 
 ### TMM (Trimmed Mean by M-value) [Count]
