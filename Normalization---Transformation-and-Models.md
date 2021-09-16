@@ -44,7 +44,7 @@ Source: [Comparison of normalization methods for the analysis of metagenomic gen
 
 Original paper: [Differential abundance analysis for microbial marker-gene surveys](https://www.nature.com/articles/nmeth.2658)
 
-### TMM (Trimmed Mean by M-value) [Count]
+### TMM (Trimmed Mean by M-value) [Abundance - Count]
 
 This normalization works by inferring an ideal (i.e. unchanged) reference from a subset of transcripts based on the assumption that the majority of transcripts remain unchanged across conditions. Here, the reference was chosen to be a weighted and trimmed mean (Robinson and Oshlack, 2010), although others have proposed using the median over the transcripts as the reference (Anders and Huber, 2010). The TMM normalizes data to an effective library size based on the principle that if counts are evaluated relative to (i.e. divided by) an unchanged reference, the original scale of the data is recovered. In the language of compositional data analysis, this approach is described as an attempt to ‘open’ the closed data, and is often criticized on the basis that ‘there is no magic powder that can be sprinkled on closed data to make them open’ (Aitchison, 2003). Yet, if the data were open originally (and only incidentally closed by the sequencing procedure), this point of view is perhaps extreme. 
 
