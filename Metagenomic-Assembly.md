@@ -75,7 +75,7 @@ These other binning softwares are not really used but I put them for the record
 
 ## Dereplication
 
-* [Drep](https://github.com/MrOlm/drep): Rapid comparison and dereplication of genomes 
+* [Drep](https://github.com/MrOlm/drep): Rapid comparison and dereplication of genomes ([careful about the filters](https://github.com/MrOlm/drep/issues/129))
 
 ## Assemblers related tools, studies and documentations
 
