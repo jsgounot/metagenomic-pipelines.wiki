@@ -14,6 +14,7 @@ Order is irrelevant
 ## Assemblers
 
 * [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2)) [**HY**]
+* [MetaPlatanus](https://github.com/rkajitani/MetaPlatanus): De novo metagenome assembler [**HY**]
 * [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads [**LR**]
 * [MetaVelvet](http://metavelvet.dna.bio.keio.ac.jp/): An extension of Velvet assembler to de novo metagenomic assembly 
 * [MegaHit](https://github.com/voutcn/megahit): Ultra-fast and memory-efficient NGS assembler ([paper](https://pubmed.ncbi.nlm.nih.gov/25609793/)) [**SR**]
