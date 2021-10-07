@@ -1,3 +1,5 @@
+## Reads classifier
+
 Classification tools aim to provide an accurate estimation of the species content based on one sample reads set, often associated with kmer comparison.
 
 ### Reviews :
@@ -14,6 +16,9 @@ Classification tools aim to provide an accurate estimation of the species conten
 * [KrakenUniq](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1568-0) : Kraken using unique k-mer count.
 * [DeepMicrobes](https://academic.oup.com/nargab/article/2/1/lqaa009/5740226) : Classification using deep learning.
 
-***
+## Abundance exploitation
 
-## Kraken / Bracken
+Note that for most of these analyses, using low abundant species can lead to false correlation. You can setup a filter, such as using only species which have median abundance higher or equal to 0.1%.
+
+* [MaasLin2](https://github.com/biobakery/Maaslin2): Microbiome Multivariate Association with Linear Models
+* [FastSPAR](https://github.com/scwatts/FastSpar): Rapid and scalable correlation estimation for compositional data 
