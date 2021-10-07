@@ -29,6 +29,7 @@ Several aspects to consider:
 - Fulfill almost everything
 - Have a conda repository
 - [Snakemake pipeline](https://github.com/jsgounot/BioScripts/tree/main/SpringCompression)
+- Has a brother for Nanopore reads: [NanoSpring](https://github.com/qm2/NanoSpring)
 
 ### **Not** tested tools :
 
