@@ -5,6 +5,10 @@ Note that there are several database:
 * [MetaCyc pathway](https://metacyc.org/) [**EC** identifier]: MetaCyc is a curated database of experimentally elucidated metabolic pathways from all domains of life
 * [SEED subsystem](https://www.theseed.org/wiki/SEED_Viewer_Manual/Subsystems) [**FIG** identifier]
 
+### Quick analysis with a single genome
+
+You can use [rast server](https://rast.nmpdr.org/) for a single genome (need to sign up first).
+
 ### KEGG analysis
 
 Most of the publications are based on the [KEGG database](https://www.genome.jp/kegg/), however this one became [subscription only](https://www.kegg.jp/kegg/download/) (2,000 USD year) and I don't know if all teams publishing KEGG data are either using a legit KEGG database, an old database before it comes to subscription only, found another way to scrap the data.
