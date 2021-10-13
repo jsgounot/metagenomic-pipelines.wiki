@@ -54,6 +54,8 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
+**Note 2**: New methods using HiC contact map are also possible.
+
 ## Old binning tools
 
 These other binning softwares are not really used but I put them for the record
