@@ -1,6 +1,6 @@
 This is mostly a summary page to help me for [MaasLin2](https://github.com/biobakery/Maaslin2) usage. Please [see this page first](https://github.com/biobakery/biobakery/wiki/maaslin2#32-running-maaslin-2) (related to [this post](https://forum.biobakery.org/t/choosing-analysis-method-for-maaslin2/2107/2)) for this specific case.
 
-This page ends up being a overall summary of all these methods, which are far from intuitive. You can still look at this [MaasLin2 page](https://github.com/biobakery/biobakery/wiki/maaslin2#32-running-maaslin-2) for combination possibilities.
+This page ends up being a general summary of all these methods, which are far from intuitive (at least for me_. You can still look at this [MaasLin2 page](https://github.com/biobakery/biobakery/wiki/maaslin2#32-running-maaslin-2) for combination possibilities.
 
 ## Compositional data 
 
