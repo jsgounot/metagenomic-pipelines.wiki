@@ -60,6 +60,11 @@ Not very convincing tools:
 
 * [AuxoFind](https://github.com/yseif/AuxoFind): A COBRApy application for the prediction of nutrient requirements using a list of absent/disrupted genes.
 
+### Carbohydrate-Active enZYmes Database (CAZY)
+
+A major database which can be used for gut metagenome for example.
+See [here](https://github.com/jsgounot/metagenomic-pipelines/wiki/Database-download-and-usage#cazy-carbohydrate-active-enzymes-database) for how to download and use the database. 
+
 ### Other reading
 
 * [A Parsimony Approach to Biological Pathway Reconstruction/Inference for Genomes and Metagenomes](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465)
