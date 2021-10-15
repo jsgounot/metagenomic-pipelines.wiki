@@ -98,6 +98,6 @@ done < <(cut -f4 cazy_data.txt)
 
 You can then use the database to compare your proteins against it, using for example blastp or [diamond](https://github.com/bbuchfink/diamond).
 
-## Other installation and usage
+## II. Other installation and usage
 
 You can use the [dbcan](https://bcb.unl.edu/dbCAN2/) tool or server, also see [this standalone](https://github.com/linnabrown/run_dbcan) `tun_dbcan` tool.
