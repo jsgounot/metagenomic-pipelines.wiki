@@ -96,7 +96,7 @@ done < <(cut -f4 cazy_data.txt)
 
 **Note**: Check that your database if complete at the end of the process.
 
-You can then use the database to compare your proteins against it, using for example blastp or [diamond](https://github.com/bbuchfink/diamond)
+You can then use the database to compare your proteins against it, using for example blastp or [diamond](https://github.com/bbuchfink/diamond).
 
 ## Other installation and usage
 
