@@ -72,16 +72,24 @@ unzip cazy_data.zip
 ln -s $(pwd)/ssd/biblio/cazy_data/cazy_data.txt .
 ```
 
-`conda install -c bioconda entrez-direct `
-
 **2. Download the proteins (snakemake)**
 
 You have two choices:
 - You can either download a pre-complete database but which might not be up-to-date [here](https://bcb.unl.edu/dbCAN2/download/)
 - You can redownload the whole database using the snakemake under. **Warning**, using this snakemake use ``--core 1`` to comply with the number of requests which can be done at the same time. This might take a long time.
 
+**If you choose to download the database yourself**
+
+First download the entrez utility tool.
+
+`conda install -c bioconda entrez-direct `
+
+Then download all proteins.
+
 ```bash
 while read -r protid; do
 efetch -db protein -format fasta -id $protid | gzip >> cazy.prots.fa.gz
 done < <(cut -f4 cazy_data.txt)
 ```
+
+**Note**: Check that your database if complete at the end of the process.
