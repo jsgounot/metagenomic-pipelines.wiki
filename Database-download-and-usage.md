@@ -64,6 +64,8 @@ CAZY is database saved into a single file. There are 4 columns and each row corr
 
 The idea here is to download the genbank IDs linked to the database file which can be further target with a blast approach or something like that.
 
+## I. Vanilla installation
+
 **1. Download the database and entrez**
 
 ```
@@ -93,3 +95,7 @@ done < <(cut -f4 cazy_data.txt)
 ```
 
 **Note**: Check that your database if complete at the end of the process.
+
+## Other installation
+
+You can use the [dbcan](https://bcb.unl.edu/dbCAN2/) tool or server, also see [this standalone](https://github.com/linnabrown/run_dbcan) `tun_dbcan` tool.
