@@ -103,3 +103,7 @@ You can then use the database to compare your proteins against it, using for exa
 You can use the [dbcan](https://bcb.unl.edu/dbCAN2/) tool or server. Also see [this standalone](https://github.com/linnabrown/run_dbcan) `run_dbcan` tool. However I discourage usage of these tools for CAZY search only since it's basically only using an old version of the database and run diamond on this. You can easily reproduce the results (for CAZY) with [diamond](https://github.com/bbuchfink/diamond):
 
 `diamond blastp -d CAZyDB.09242021.fa -e 1e-102 -q allprots.faa.gz -k 1 -p 16 -o diamond_out.tsv -f 6` 
+
+## III. Other aspects
+
+* [CazyBatchSearch](https://github.com/ericoporto/CazyBatchSearch):  A way to batch search the Carbohydrate-Active enZYmes Database using Python
