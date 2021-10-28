@@ -22,7 +22,7 @@ Order is irrelevant
 * [MetaFlye](https://github.com/fenderglass/Flye): Scalable long-read metagenome assembly ([paper](https://www.nature.com/articles/s41592-020-00971-x)) [**LR**]
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
 * [MetaIDBA](https://github.com/loneknightpy/idba): IDBA is the basic iterative de Bruijn graph assembler for second-generation sequencing reads [**SR**]
-* [rust-mdbg](https://github.com/ekimb/rust-mdbg/):  minimizer-space de Bruijn graphs (mdBG) for whole genome assembly 
+* [rust-mdbg](https://github.com/ekimb/rust-mdbg/):  minimizer-space de Bruijn graphs (mdBG) for whole genome assembly [**LR**]
 
 ## Isolate assemblers as part of a metagenome assembly pipeline
 
