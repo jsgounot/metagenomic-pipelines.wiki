@@ -13,8 +13,8 @@ Database of MAGs and related data. Some note:
 * [HumGut](http://arken.nmbu.no/~larssn/humgut/): a comprehensive human gut prokaryotic genomes collection filtered by metagenome data (using both RefSeq and UHGG) (July 2021 - [paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01114-w)) (**useful?**)
 * [HRGM](https://www.mbiomenet.org/HRGM/): Updated version of UHGG with additional Asian genomes (August 2021 - [paper](https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-021-00950-7)) [**5,414 prok representative**]
 
-## Protein and functional database
+## Genes, protein and functional database
 
 * [ProGenome](https://progenomes.embl.de/index.cgi): Annotated bacterial and archaeal genomes from over 12000 species
 * [UHGP](https://www.ebi.ac.uk/metagenomics/browse): The UHGG (gut metagenome) protein database
-
+* [GMGC](https://gmgc.embl.de/download.cgi): The Global Microbial Gene Catalog is an integrated, consistently-processed, gene catalog of the microbial world, combining metagenomics and high-quality sequenced isolates
