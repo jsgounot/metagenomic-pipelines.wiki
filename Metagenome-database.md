@@ -5,7 +5,7 @@ Database of MAGs and related data. Some note:
 ## General database
 
 * [GTDB](https://gtdb.ecogenomic.org/): Genome Taxonomy DataBase [**47,894 species clusters**]
-* [progenomes](https://progenomes.embl.de/download.cgi): Annotated bacterial and archaeal genomes from over 12000 species
+* [ProGenomes](https://progenomes.embl.de/download.cgi): Annotated bacterial and archaeal genomes from over 12000 species
 
 ## Gut database
 
