@@ -5,9 +5,16 @@ Database of MAGs and related data. Some note:
 ## General database
 
 * [GTDB](https://gtdb.ecogenomic.org/): Genome Taxonomy DataBase [**47,894 species clusters**]
+* [progenomes](https://progenomes.embl.de/download.cgi): Annotated bacterial and archaeal genomes from over 12000 species
 
 ## Gut database
 
 * [UHGG](https://www.ebi.ac.uk/metagenomics/genomes): A unified catalog of gut metagenomes (July 2020 - [paper](https://www.nature.com/articles/s41587-020-0603-3)) [**4,644 prok representative**]
-* [HumGut](http://arken.nmbu.no/~larssn/humgut/): a comprehensive human gut prokaryotic genomes collection filtered by metagenome data (using both RefSeq and UHGG) (July 2021 - [paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01114-w))
+* [HumGut](http://arken.nmbu.no/~larssn/humgut/): a comprehensive human gut prokaryotic genomes collection filtered by metagenome data (using both RefSeq and UHGG) (July 2021 - [paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01114-w)) (**useful?**)
 * [HRGM](https://www.mbiomenet.org/HRGM/): Updated version of UHGG with additional Asian genomes (August 2021 - [paper](https://genomemedicine.biomedcentral.com/articles/10.1186/s13073-021-00950-7)) [**5,414 prok representative**]
+
+## Protein and functional database
+
+* [ProGenome](https://progenomes.embl.de/index.cgi): Annotated bacterial and archaeal genomes from over 12000 species
+* [UHGP](https://www.ebi.ac.uk/metagenomics/browse): The UHGG (gut metagenome) protein database
+
