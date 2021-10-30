@@ -83,6 +83,10 @@ These other binning softwares are not really used but I put them for the record
 
 * [Drep](https://github.com/MrOlm/drep): Rapid comparison and dereplication of genomes ([careful about the filters](https://github.com/MrOlm/drep/issues/129))
 
+## Other tools and technologies
+
+* [MINTIA](https://github.com/Bios4Biol/MINTIA): Metagenomic INsertT BIoinformatic Annotation 
+
 ## Assemblers related tools, studies and documentations
 
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
