@@ -28,8 +28,19 @@ Several aspects to consider:
 
 - Fulfill almost everything
 - Have a conda repository
-- [Snakemake pipeline](https://github.com/jsgounot/BioScripts/tree/main/SpringCompression)
-- Has a brother for Nanopore reads: [NanoSpring](https://github.com/qm2/NanoSpring)
+
+I produced a [Snakemake pipeline](https://github.com/jsgounot/BioScripts/tree/main/SpringCompression) for this. 
+
+**About NanoSpring**
+
+This tool has a brother for Nanopore reads: [NanoSpring](https://github.com/qm2/NanoSpring). Note that NanoSpring compress only sequences and not header or quality score, which is very weird to me.
+
+I tried with one file:
+- Fastq.gz: 12G
+- Fastq.gz (with only sequences): 3.5G
+- NanoSpring: 2G
+
+Note that NanoSpring took about **12H** with **16CPUs** to be able to produce the compressed file. Decompression is very fast (<2m).
 
 ### **Not** tested tools :
 
