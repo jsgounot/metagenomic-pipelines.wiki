@@ -5,9 +5,9 @@
 
 ### About mash
 
-The easy way to run mash given a list of MAGs
+The easy way to run mash, given a list of MAGs
 
-Step 1: Make the sketch
+Make the sketch
 
 ```bash
 ls -d /absolute/path/to/your/fasta/*.fa > fasta.list.txt
