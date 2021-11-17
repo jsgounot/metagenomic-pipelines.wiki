@@ -9,7 +9,7 @@ Based on multiple Bracken reports, here using UHGG database.
 First we read the bracken reports with the idea that you have a file tree like this: `reports/sampleid/bracken.report.tsv`
 
 ```python3
-import os
+import os, glob
 import pandas as pd
 
 fnames = 'reports/*/bracken.report.tsv'
