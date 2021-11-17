@@ -80,6 +80,12 @@ And you're done!
 
 ## Resources
 
+### General informations
+
+* [Carpentier](https://carpentries-incubator.github.io/metagenomics/aio/index.html): A general and nice documentation about this subject.
+* [The Case of the Missing Mountaintop](https://mathbench.umd.edu/modules/env-science_mountaintop/page13.htm): About Simpson diversity.
+
+### Technical documents
+
 * [scikit-bio page](http://scikit-bio.org/docs/0.5.0/diversity.html) ([alpha](http://scikit-bio.org/docs/0.5.0/generated/skbio.diversity.alpha) and [beta](http://scikit-bio.org/docs/0.5.0/generated/skbio.diversity.beta.html#module-skbio.diversity.beta))
-* [Carpentier](https://carpentries-incubator.github.io/metagenomics/aio/index.html)
 * [scipy pdist](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html#scipy.spatial.distance.pdist) for some usual metrics which can be used beta diversity
