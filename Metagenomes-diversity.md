@@ -51,6 +51,7 @@ There are multiple way to calculate beta diversity, you could go for UniFrac (av
 Using the same dataframe produced for the alpha diversity.
 
 ```python3
+from scipy.spatial.distance import pdist, squareform
 
 # We reapply filters
 sdf = df[(df['abundance'] > 0.05) & (df['rank'] == 'R7')]
