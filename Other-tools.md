@@ -20,6 +20,12 @@ With two sketch files, run mash:
 mash dist -p 8 -d 0.1 sketch.k21.s10000.number1.msh sketch.k21.s10000.number1.msh | gzip > dist.d01.tsv.gz
 ```
 
+You can quickly retrieve the best result (the one with the minimum mash distance) with this command line:
+
+```bash
+zcat dist.d01.tsv.gz | sort -nk3 | head
+```
+
 ## Fasta / species finer comparison
 
 * [FastANI](https://github.com/ParBLiSS/FastANI): Fast Whole-Genome Similarity (ANI) estimation. Slower than MinHash protocols.
