@@ -92,7 +92,7 @@ These other binning softwares are not really used but I put them for the record
 * [Reference-guided de novo assembly approach improves genome reconstruction for related species](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1911-6)
 * [Exploring neighborhoods in large metagenome assembly graphs using spacegraphcats reveals hidden sequence diversity](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-020-02066-4) [[github:spacegraphcats](https://github.com/spacegraphcats/spacegraphcats)]
 
-## Post assembly
+## Pre assembly process
 
 Look at [this](https://dazzlerblog.wordpress.com/2015/11/06/intrinsic-quality-values/) and [this](https://dazzlerblog.wordpress.com/2017/04/22/1344/).
 
