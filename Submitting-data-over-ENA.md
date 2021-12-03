@@ -44,7 +44,7 @@ Note that just by registering your samples these will not be affiliated with a s
 
 #### Before anything
 
-You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader). However, in this tutorial I show how to send fastq batches using `aspera` which is less user friendly but much more convenient if your data are on a server and if you have a lost of files to send.
+You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but ask you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and a lot of files to send at once.
 
 [ENA official documentation for aspera](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-aspera-ascp-command-line-program).
 
@@ -111,7 +111,7 @@ Aspera `ascp` is a commercial file transfer protocol that may provide better tra
 
 Go to the folder where files are. One some server, you might need to create a screen to have a stable connection. Save the script below under `ena_submit.exp`  and if needed install `expect` on your terminal through apt. 
 
-[Script is based on this](https://bergmanlab.uga.edu/automating-ascp-based-submission-of-ngs-data-to-ena-using-expect/).
+[Script is based on this](https://bergmanlab.uga.edu/automating-ascp-based-submission-of-ngs-data-to-ena-using-expect/). This is based on `ascp version 3.*`, does not work with version `4+`.
 
 ```
 #!/usr/bin/expect
