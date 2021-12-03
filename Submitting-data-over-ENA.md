@@ -44,7 +44,7 @@ Note that just by registering your samples these will not be affiliated with a s
 
 #### Before anything
 
-You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but ask you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and a lot of files to send at once.
+You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but ask you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and/or if you have a lot of files to send at once.
 
 [ENA official documentation for aspera](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-aspera-ascp-command-line-program).
 
