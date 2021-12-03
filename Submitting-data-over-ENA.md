@@ -36,7 +36,7 @@ This is done through the WebIn portal and is pretty straightforward.
 
 ### Register your samples
 
-ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your sample, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/submit/samples/interactive.html). Fill the template and send it.
+ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your sample, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications). Fill the template and send it.
 
 Note that just by registering your samples these will not be affiliated with a study or any data. The association of samples with a study happens in subsequent steps when you submit sequence data and point to your sample(s) from experiment object(s).
 
@@ -51,7 +51,6 @@ You must upload data files into your private Webin file upload area at EMBL-EBI 
 You will also need sequencing [metadata for each of your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads/webin-cli.html#manifest-file), with some being constrained by specific values. These include  sequencing platform, instrument; insert size; library source, selection and strategy. When saved, reads will be linked to a `project` and `sample` you submitted before.
 
 Sending reads on ENA is a two-steps process: First you **upload** data on their FTP server, then you **submit** your data to ENA by linking data to other componments. Note that data does not stay forever on their FTP server and will be removed (~ 2 months) if they still here too long. The fastq files will be automatically removed on FTP, after ENA submission is complete.
-
 
 
 > The data upload areas are provided as a temporary place in which data
@@ -86,9 +85,13 @@ ln -s /full/path/of/your/fastqs/*.fastq.gz /temporary/directory/
 You should have the command `md5sum` 
 ```
 for fname in /full/path/of/your/fastqs/*.fastq.gz
-do
-md5=($(md5sum $fname))
-echo $md5 > $fname.md5
+do 
+if [ ! -f "$fname.md5" ]
+then
+	echo $fname
+	md5=($(md5sum $fname))
+	echo $md5 > $fname.md5
+fi
 done
 ```
 
