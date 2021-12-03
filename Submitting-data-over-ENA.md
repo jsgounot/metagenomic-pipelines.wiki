@@ -1,7 +1,7 @@
 
 ### Overview 
 
-This page summarizes information to submit data on ENA (which is synchronized with SRA). You first need an ENA WebIn account. For CSB5 users, please ask for team's identifiers.
+This page condense information to submit data on ENA (which is synchronized with SRA). You first need an ENA WebIn account. For CSB5 users, please ask for team's identifiers.
 
 Submissions made through Webin are represented using a number of different metadata objects. Before submitting data to ENA, it is important to familiarise yourself with the ENA metadata model and what parts of your research project can be represented by which metadata objects. This will determine what you need to submit.
 
@@ -28,7 +28,11 @@ Login [here](https://www.ebi.ac.uk/ena/submit/webin/) to access WebIn portal. Ch
 
 1. Register your study
 2. Register you samples
-3. Upload your data
+3. Upload and submit your data (fastq or other)
+
+### Register your study
+
+This is done through the WebIn portal and is pretty straightforward.
 
 ### Register your samples
 
@@ -36,7 +40,7 @@ ENA will offer you to generate a template to fill on the WebIn portal. The easie
 
 Note that just by registering your samples these will not be affiliated with a study or any data. The association of samples with a study happens in subsequent steps when you submit sequence data and point to your sample(s) from experiment object(s).
 
-### Upload fastq files and md5 files via ascp
+### Upload data (via ascp)
 
 #### Before anything
 
