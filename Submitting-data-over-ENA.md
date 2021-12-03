@@ -75,6 +75,7 @@ It might be a good idea to not work on the fastq file itself but on symlink to a
 ```
 ln -s /full/path/of/your/fastqs/*.fastq.gz /temporary/directory/
 ```
+[Official file preparation guideline](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/preparation.html). 
 
 #### Create your md5 files (bash)
 
@@ -89,7 +90,7 @@ done
 
 This might take a while since `md5sum` needs to read each entire file once.
 
-#### Files list
+#### Creating files list
 
 Create a text file containing the filename or full path of every fastq file and md5 file that you wish to upload:
 
@@ -100,7 +101,7 @@ ls -d /full/path/of/your/md5/*.md5 >> fileslist.txt
 
 #### Installing ascp
 
-Aspera `ascp` is a commercial file transfer protocol that may provide better transfer speeds than FTP. [Download the aspera CLI here](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html#using-aspera-ascp-command-line-program). [Official file preparation guideline](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/preparation.html). 
+Aspera `ascp` is a commercial file transfer protocol that may provide better transfer speeds than FTP. [Download the aspera CLI here](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html#using-aspera-ascp-command-line-program). 
 
 #### Upload data over ascp
 
