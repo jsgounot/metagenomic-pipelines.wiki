@@ -23,5 +23,15 @@ Key aspects: Metaphlan is supposed to be more sensitive and allow to precisely i
 
 Note that for most of these analyses, using low abundant species can lead to false correlation. You can setup a filter, such as using only species which have median abundance higher or equal to 0.1%.
 
+### Correlation analysis with samples metadata
+
+#### Tools:
 * [MaasLin2](https://github.com/biobakery/Maaslin2): Microbiome Multivariate Association with Linear Models
+
+#### Paper examples:
+* [Using a simple Spearman’s rank correlation analysis](https://www.nature.com/articles/s41598-021-01002-1)
+
+### Correlation between genome (or any feature from your abundance analysis)
+
+#### Tools:
 * [FastSPAR](https://github.com/scwatts/FastSpar): Rapid and scalable correlation estimation for compositional data 
