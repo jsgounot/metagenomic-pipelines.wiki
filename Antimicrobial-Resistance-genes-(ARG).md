@@ -8,3 +8,6 @@ Identification of ARGs using either or both reads or genomes. See [this review](
 ### Other tools:
 
 * [graphamr](https://github.com/ablab/graphamr): Antibiotic prediction from metagenome assembly graphs 
+
+### Examples in papers:
+- [ResFinder](https://www.nature.com/articles/s42003-021-02827-2)
