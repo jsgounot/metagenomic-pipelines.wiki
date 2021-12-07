@@ -1,4 +1,3 @@
-
 ### Overview 
 
 This page condense information to submit data on ENA (which is synchronized with SRA). You first need an ENA WebIn account. For CSB5 users, please ask for team's identifiers.
@@ -44,13 +43,15 @@ Note that just by registering your samples these will not be affiliated with a s
 
 #### Before anything
 
-You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but ask you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and/or if you have a lot of files to send at once.
+You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. Here **upload** is as it says uploading your file (most likely read) to their temporary space, while **submit** is the process of linking your file(s) to one sample and project.
+
+The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but this approach asks you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and/or if you have a lot of files to send at once.
 
 [ENA official documentation for aspera](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-aspera-ascp-command-line-program).
 
 You will also need sequencing [metadata for each of your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads/webin-cli.html#manifest-file), with some being constrained by specific values. These include  sequencing platform, instrument; insert size; library source, selection and strategy. When saved, reads will be linked to a `project` and `sample` you submitted before.
 
-Sending reads on ENA is a two-steps process: First you **upload** data on their FTP server, then you **submit** your data to ENA by linking data to other componments. Note that data does not stay forever on their FTP server and will be removed (~ 2 months) if they still here too long. The fastq files will be automatically removed on FTP, after ENA submission is complete.
+Note that uploaded data does not stay forever on their FTP server and will be removed (~ 2 months) if they stay still here too long. The fastq files will be automatically removed on FTP, after ENA submission is complete.
 
 
 > The data upload areas are provided as a temporary place in which data
@@ -82,7 +83,7 @@ ln -s /full/path/of/your/fastqs/*.fastq.gz /temporary/directory/
 
 #### Create your md5 files (bash)
 
-You should have the command `md5sum` 
+You should have the command `md5sum`.
 ```
 for fname in /full/path/of/your/fastqs/*.fastq.gz
 do 
@@ -149,12 +150,18 @@ expect path/to/ena_submit.exp fileslist.txt Webin-ID Webin-Password
 ```
 Wait that upload is completed.
 
-#### Linking reads to project and samples
+#### Check your data
 
-Under new submission; click submit sequence reads and experiments to finalize submission with metadata and link uploads to said metadata. 
+You can check the files are correctly uploaded checking directly on the FTP server using your WebIN identifiers and using the `webin.ebi.ac.uk` host name (with filezilla for example).
 
-**Beware, the terms Upload =! submit! Just because files are uploaded, does not mean it is submitted to ENA**
+### Submit your reads
+
+There are [different way to submit your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads.html). The easy way is to submit a table using templates provided on the portal. Since this step requiere to link all metadata together, this will need some tuning on your side.
+
+You might need to download sample information available on the WebIn portal in `Samples Report` / `Download all results` (under the search box).
+
+You can also check the uploaded files which are not submitted yet and available on the WebIn system under `Unsubmitted Files Report`.
 
 ENA will send a warning email if files are corrupt. Reupload corrupted files and correct md5 values [see this](https://ena-docs.readthedocs.io/en/latest/faq/runs.html#appendix-correcting-an-md5-value).
 
-To check if files have been uploaded, access ftp server using `ftp webin.ebi.ac.uk` with the WebIn IDs and list files using `ls`.
+
