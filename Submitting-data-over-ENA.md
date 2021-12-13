@@ -156,12 +156,10 @@ You can check the files are correctly uploaded checking directly on the FTP serv
 
 ### Submit your reads
 
-There are [different way to submit your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads.html). The easy way is to submit a table using templates provided on the portal. Since this step requiere to link all metadata together, this will need some tuning on your side.
+There are [different way to submit your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads.html). The easy way is to submit a table using templates provided on the portal. Since this step require to link all metadata together, this will need some tuning on your side.
 
-You might need to download sample information available on the WebIn portal in `Samples Report` / `Download all results` (under the search box).
+You might need to download sample information available on the WebIn portal in `Samples Report` / `Download all results` (under the search box). You can also check the uploaded files which are not submitted yet and available on the WebIn system under `Unsubmitted Files Report`.
 
-You can also check the uploaded files which are not submitted yet and available on the WebIn system under `Unsubmitted Files Report`.
+ENA will send a warning email (to WebIn account's maintainers) if files are corrupt. Reupload corrupted files and correct md5 values [see this](https://ena-docs.readthedocs.io/en/latest/faq/runs.html#appendix-correcting-an-md5-value).
 
-ENA will send a warning email if files are corrupt. Reupload corrupted files and correct md5 values [see this](https://ena-docs.readthedocs.io/en/latest/faq/runs.html#appendix-correcting-an-md5-value).
-
-
+Once your files are processed (usually one to a couple of days), your files are directly available on the projectID webpage (if public). You're done!
