@@ -2,6 +2,10 @@
 
 * Direct genes identification and abundance, like [here](https://www.nature.com/articles/s42003-021-02827-2)
 
+## Journal reviews
+
+* [A review of computational tools for generating metagenome-assembled genomes from metagenomic sequencing data](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8640167/)
+
 ## Pre-assembly process
 
 Look at [this](https://dazzlerblog.wordpress.com/2015/11/06/intrinsic-quality-values/) and [this](https://dazzlerblog.wordpress.com/2017/04/22/1344/).
