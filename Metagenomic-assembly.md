@@ -87,6 +87,7 @@ These other binning softwares are not really used but I put them for the record
 * [CheckV](https://www.nature.com/articles/s41587-020-00774-7): Same than checkM but for viral sequences.
 * [Busco](https://busco.ezlab.org/): One of the alternative of CheckM. Pro: Faster (based one HMM), works with eucaryote (not always usefull) and still updated. Con: Strange results ([here](https://gitlab.com/ezlab/busco/-/issues/378) and [here](https://gitlab.com/ezlab/busco/-/issues/335) for example), I tried running some samples with it and the output does not like to match with the general summary provided. I will stay with CheckM for now.
 * [GunC](https://github.com/grp-bork/gunc): Python package for detection of chimerism and contamination in prokaryotic genomes ([paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-021-02393-0))
+* [MAGISTA](https://pubmed.ncbi.nlm.nih.gov/35248155/):  Accurate prediction of metagenome-assembled genome completeness by MAGISTA, a random forest model built on alignment-free intra-bin statistics 
 
 ## Datatest and comparison studies
 
