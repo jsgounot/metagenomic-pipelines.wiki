@@ -80,6 +80,7 @@ These other binning softwares are not really used but I put them for the record
 * [GroopM](https://github.com/Ecogenomics/GroopM): Ecogenomics metagenomic binning suite
 * [MyCC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4828714/)
 * [LikelyBin](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2765972/)
+* [SprayNPray](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-022-08382-2)
 
 ## Bins examination
 
