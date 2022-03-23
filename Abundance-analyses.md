@@ -26,6 +26,7 @@ Note that for most of these analyses, using low abundant species can lead to fal
 ### Correlation analysis with samples metadata
 
 #### Tools:
+* **[READ THIS FIRST]** [Microbiome differential abundance methods produce different results across 38 datasets](https://doi.org/10.1038/s41467-022-28034-z)
 * [MaasLin2](https://github.com/biobakery/Maaslin2): Microbiome Multivariate Association with Linear Models
 
 #### Paper examples:
