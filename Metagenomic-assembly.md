@@ -27,7 +27,10 @@ Order is irrelevant
 
 ## Assemblers
 
+Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4) for assemblers comparison and metric. 
+
 * [OPERA-MS](https://github.com/CSB5/OPERA-MS): Hybrid metagenomic assembler ([paper](https://www.nature.com/articles/s41587-019-0191-2)) [**HY**]
+* [HipMer](https://portal.nersc.gov/project/hipmer/): an extreme-scale de novo genome assembler [**SR?**]
 * [MetaPlatanus](https://github.com/rkajitani/MetaPlatanus): De novo metagenome assembler [**HY**] ([check this issue first](https://github.com/rkajitani/MetaPlatanus/issues/4))
 * [Raven](https://github.com/lbcb-sci/raven) : De novo genome assembler for long uncorrected reads [**LR**]
 * [MetaVelvet](http://metavelvet.dna.bio.keio.ac.jp/): An extension of Velvet assembler to de novo metagenomic assembly 
@@ -93,6 +96,7 @@ These other binning softwares are not really used but I put them for the record
 ## Datatest and comparison studies
 
 * [CAMI](https://www.microbiome-cosi.org/cami): Critical Assessment of Metagenome Annotation 
+* [CAMI2](https://www.nature.com/articles/s41592-022-01431-4): The second round
 * [CAMISIM](https://github.com/CAMI-challenge/CAMISIM): Simulating metagenomes and microbial communities 
 
 ## Dereplication
