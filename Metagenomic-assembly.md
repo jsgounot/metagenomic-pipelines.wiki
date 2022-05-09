@@ -64,7 +64,7 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 ## Binning
 
-Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4) for binners comparison and metric. Be aware that CAMI compare both binners and binners wrap at the same time, with pre treatment and without post-filtering ([see VAMB response](https://github.com/RasmussenLab/vamb/blob/master/doc/CAMI2.md)).
+Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4) for binners comparison and metric. Be aware that CAMI compares both binners and binners wrap at the same time, with pre-treatment and without post-filtering ([see VAMB response](https://github.com/RasmussenLab/vamb/blob/master/doc/CAMI2.md)).
 
 * [MetaBinner](https://github.com/ziyewang/MetaBinner): a high-performance and stand-alone ensemble binning method to recover individual genomes from complex microbial communities (perform well on CAMI datasets)
 * [MetaBat2](https://bitbucket.org/berkeleylab/metabat/src/master/): an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662567/)). Note: The original tool, especially `jgi_summarize_bam_contig_depths`, has been designed for short reads and should be carefully used for other read types.
