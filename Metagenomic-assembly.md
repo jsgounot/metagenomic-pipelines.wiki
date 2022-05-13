@@ -72,7 +72,6 @@ Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4)
 * [MaxBin2](https://sourceforge.net/projects/maxbin/): An automatic tool for binning metagenomics sequences  ([paper](https://academic.oup.com/bioinformatics/article/32/4/605/1744462))
 * [Concoct](https://github.com/BinPro/CONCOCT): Binning metagenomic contigs by coverage and composition ([paper](https://www.nature.com/articles/nmeth.3103))
 * [VAMB](https://github.com/RasmussenLab/vamb): Variational autoencoder for metagenomic binning ([paper](https://www.nature.com/articles/s41587-020-00777-4))
-* [SemiBin](https://github.com/BigDataBiology/SemiBin/): Semi-supervised deep learning using information from reference genomes
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
