@@ -10,6 +10,12 @@
 ffq -o [JSON_PATH] [SRRS]
 ```
 
+Example:
+
+```
+ffq -o acclist.json SRR7585899 SRR7585900 SRR7585901
+```
+
 4. Download all reads using [axel](https://github.com/axel-download-accelerator/axel) and a simple python script
 
 ```python3
