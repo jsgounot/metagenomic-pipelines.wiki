@@ -3,7 +3,7 @@
 ## Simple way to retrieve fastq files directly
 
 1. Download [fqq](https://github.com/pachterlab/ffq)
-2. One the SRA website, search for you runs and retrieve accession list (`send to / File / accession list`)
+2. On the SRA website, search for you runs and retrieve accession list (`send to / File / accession list`)
 3. Generate a json runs metadata file from you accessions list
 
 ```
