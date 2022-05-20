@@ -113,3 +113,26 @@ You can use the [dbcan](https://bcb.unl.edu/dbCAN2/) tool or server. Also see [t
 ## III. Other aspects
 
 * [CazyBatchSearch](https://github.com/ericoporto/CazyBatchSearch):  A way to batch search the Carbohydrate-Active enZYmes Database using Python
+
+# Using AWS CLI
+
+Download awscli2 either on their website or using conda:
+
+```bash
+mamba install -c conda-forge awscli2
+```
+
+You may need credential for a bucket and create a profile:
+
+```
+aws configure --profile <PROFILE_NAME>
+```
+
+Put your preferences, ex `ap-southeast-1` for region and `JSON` for format.
+
+You can then use the profile for queries:
+```
+aws s3 ls s3://<S3_BUCKET_NAME>/<PATH>
+aws s3 cp <LOCAL_FILE> s3://<S3_BUCKET_NAME>/<PATH> --recursive --profile <PROFILE_NAME>
+aws s3 sync <LOCAL_FILE> s3://<S3_BUCKET_NAME>/<PATH> --recursive --profile <PROFILE_NAME>
+```
