@@ -58,6 +58,10 @@ Tools which can be used after identification of reads specific to one bin for ex
 * [coronaSPAdes](https://pubmed.ncbi.nlm.nih.gov/34406356/): from biosynthetic gene clusters to RNA viral assemblies
 * [quickmerge](https://github.com/mahulchak/quickmerge): A simple and fast metassembler and assembly gap filler designed for long molecule based assemblies.
 
+## Assemblies statistic
+
+* [MetaQuast](http://quast.sourceforge.net/metaquast) is the reference tool for this.
+
 ## Assemblies graph visualization
 
 * [Bandage](https://github.com/rrwick/Bandage): a Bioinformatics Application for Navigating De novo Assembly Graphs Easily 
