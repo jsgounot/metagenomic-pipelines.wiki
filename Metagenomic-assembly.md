@@ -17,6 +17,7 @@ Look at [this](https://dazzlerblog.wordpress.com/2015/11/06/intrinsic-quality-va
 Order is irrelevant
 
 * [home made](https://github.com/jsgounot/BioScripts/tree/main/MetaAssembly): My own pipelines 
+* [MAGNETO](https://doi.org/10.1128/msystems.00432-22): An Automated Workflow for Genome-Resolved Metagenomics
 * [lathe](https://github.com/bhattlab/lathe): A tool for generating bacterial genomes from metagenomes with Nanopore long read sequencing
 * [metaLAS](https://github.com/SeanChenHCY/metaLAS): Workflow for Metagenomics assembly with Long reads And Short reads to recover prokaryotic metagenomics-assembled genomes
 * [metaWRAP](https://github.com/bxlab/metaWRAP): a flexible pipeline for genome-resolved metagenomic data analysis ([paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0541-1))
@@ -70,6 +71,7 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4) for binners comparison and metric. Be aware that CAMI compares both binners and binners wrap at the same time, with pre-treatment and without post-filtering ([see VAMB response](https://github.com/RasmussenLab/vamb/blob/master/doc/CAMI2.md)).
 
+* [Binny](https://github.com/a-h-b/binny): An automated binning algorithm to recover high-quality genomes from complex metagenomic datasets
 * [SemiBin](https://github.com/BigDataBiology/SemiBin): A deep siamese neural network improves metagenome-assembled genomes in microbiome datasets across different environments ([paper](https://www.nature.com/articles/s41467-022-29843-y))
 * [MetaBinner](https://github.com/ziyewang/MetaBinner): a high-performance and stand-alone ensemble binning method to recover individual genomes from complex microbial communities (perform well on CAMI datasets). [Does not work with low abundance / low diversity samples](https://github.com/ziyewang/MetaBinner/issues/9).
 * [MetaBat2](https://bitbucket.org/berkeleylab/metabat/src/master/): an adaptive binning algorithm for robust and efficient genome reconstruction from metagenome assemblies ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6662567/)). Note: The original tool, especially `jgi_summarize_bam_contig_depths`, has been designed for short reads and should be carefully used for other read types.
