@@ -46,6 +46,46 @@ for srrid, srrinfo in jdata.items():
         os.system(cmdline)
 ```
 
+Depending of your file, this script might be more appropriate:
+
+```
+import json
+import sys, os
+
+CORES = 4
+fname = 'path/to/your/file.json'
+
+with open(fname) as f :
+    jdata = json.load(f)
+
+outdir = "download_srr"
+os.makedirs(outdir, exist_ok=True)
+idx = 1
+
+for experiment in jdata:
+
+    # some cleaning here if necessary
+    # HERE IS JUST AN EXAMPLE - REMOVE IT IF YOU WANT TO DOWNLOAD ALL DATA
+    if experiment["instrument_platform"] != "ILLUMINA" or experiment["library_strategy"] != "WGS":
+        continue
+
+    urls = experiment['fastq_ftp'].split(';')
+    for url in urls:
+        basename = os.path.basename(url)
+        outfile = os.path.join(outdir, basename)
+        
+        if os.path.isfile(outfile):
+            print ("File %s found, skip" %(outfile))
+            continue
+
+        cmdline = f'axel -a -n {CORES} -o {outfile} {url}'
+        print (f'{idx}: {cmdline}')
+        idx += 1
+        
+        # Unquote this once you've tested one of the command lines
+        # os.system(cmdline)
+```
+
 ## The other way
 
 Using [sra toolkits](https://github.com/ncbi/sra-tools) and fasterq-dump.
