@@ -48,7 +48,7 @@ for srrid, srrinfo in jdata.items():
 
 Depending of your file, this script might be more appropriate:
 
-```
+```python3
 import json
 import sys, os
 
