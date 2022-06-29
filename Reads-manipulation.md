@@ -42,8 +42,8 @@ import pysam
 import sys
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--min_coverage", dest="min_coverage", default=0.90, type=float, help="a minimum read coverage [0,1] (default: 0.8)", required=False)
-parser.add_argument("--min_identity", dest="min_identity", default=0.99, type=float, help="a minimum alignement identity [0,1] (default: 0.9)", required=False)
+parser.add_argument("--min_coverage", dest="min_coverage", default=0.8, type=float, help="a minimum read coverage [0,1] (default: 0.8)", required=False)
+parser.add_argument("--min_identity", dest="min_identity", default=0.9, type=float, help="a minimum alignement identity [0,1] (default: 0.9)", required=False)
 parser.add_argument("--input", dest="input", default="-", type=str, help="input file (default: stdin)", required=False)
 parser.add_argument("--output", dest="output", default="-", type=str, help="output file (default: stdout)", required=False)
 
