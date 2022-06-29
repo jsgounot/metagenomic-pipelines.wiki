@@ -1,4 +1,4 @@
-Some documentations for reads manipulation
+### Some documentations for reads manipulation
 
 * [Calculating percentage of reads mapped to a reference genome](https://www.biostars.org/p/335579/)
 * [Counting the number of reads in a BAM file](https://qnot.org/2012/04/14/counting-the-number-of-reads-in-a-bam-file/)
@@ -7,3 +7,63 @@ Some documentations for reads manipulation
 * [SAM and BAM filtering oneliners](https://gist.github.com/davfre/8596159)
 * [Running BamTools Commands](https://hcc.unl.edu/docs/applications/app_specific/bioinformatics_tools/data_manipulation_tools/bamtools/running_bamtools_commands/)
 * [BamTools Toolkit Tutorial](https://raw.githubusercontent.com/wiki/pezmaster31/bamtools/Tutorial_Toolkit_BamTools-1.0.pdf)
+
+### Filter reads with bamtools filter
+
+An example to clean reads based on alignment length and number of mismatches:
+
+```bash
+bamtools filter -tag "NM:<3" -in {bamfile}
+```
+
+Note that while NM is usually defined as the number of mismatches, it's actually the number of differences (mismatches plus inserted and deleted bases) between the sequence and the reference ([samtools manual](https://samtools.github.io/hts-specs/SAMtags.pdf)). **This definition may vary between softwares**.
+
+### Extract the number of reads
+
+One classic way to extract alignment information is using `samtools flagstat`:
+
+```
+samtools flagstat {bamfile}
+```
+
+The issue with this command line is that flagstat considers each multi mapping (same reads but with different alignments) as a single read. To extract the exact number of unique reads in your bamfile:
+
+```
+samtool view {bamfile} | cut -f 1 | sort -u  | wc -l
+```
+
+### Filter reads with [pysam](https://pysam.readthedocs.io/en/latest/api.html)
+
+A simple example using pysam to filter reads based on alignment size and prc of mismatches.
+
+```python3
+import argparse
+import pysam
+import sys
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--min_coverage", dest="min_coverage", default=0.90, type=float, help="a minimum read coverage [0,1] (default: 0.8)", required=False)
+parser.add_argument("--min_identity", dest="min_identity", default=0.99, type=float, help="a minimum alignement identity [0,1] (default: 0.9)", required=False)
+parser.add_argument("--input", dest="input", default="-", type=str, help="input file (default: stdin)", required=False)
+parser.add_argument("--output", dest="output", default="-", type=str, help="output file (default: stdout)", required=False)
+
+args = parser.parse_args()
+
+pass_count = 0
+fail_count = 0
+
+idthreshold = 1 - args.min_identity
+bamfile = pysam.AlignmentFile(args.input, "rb")
+outfile = pysam.AlignmentFile(args.output, "wb", template=bamfile)
+
+for read in bamfile.fetch(until_eof=True):
+    if read.infer_query_length() != None and read.is_proper_pair:
+        len_ops, num_ops = read.get_cigar_stats()
+        # (M + I + D / read_length) and NM / (M + I + D)
+        mid = sum(len_ops[0:3])
+        if mid / read.infer_read_length() >= args.min_coverage and len_ops[10] / mid <= (1-args.min_identity):
+            outfile.write(read)
+
+bamfile.close()
+outfile.close()
+```
