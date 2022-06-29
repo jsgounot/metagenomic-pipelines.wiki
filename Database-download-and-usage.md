@@ -86,6 +86,9 @@ for experiment in jdata:
         # os.system(cmdline)
 ```
 
+> **Warning**
+> If you use this script within a cluster job, you most likely want to replace the `-a` option to `--quiet`. Otherwise you will end up with a log file bigger than you reads data!!
+
 ## The other way
 
 Using [sra toolkits](https://github.com/ncbi/sra-tools) and fasterq-dump.
