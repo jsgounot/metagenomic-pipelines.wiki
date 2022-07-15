@@ -40,3 +40,62 @@ Note that for most of these analyses, using low abundant species can lead to fal
 
 #### Tools:
 * [FastSPAR](https://github.com/scwatts/FastSpar): Rapid and scalable correlation estimation for compositional data 
+
+## Kraken specific 
+
+### Generate a database based on NCBI
+
+[Official guide here](https://github.com/DerrickWood/kraken2/blob/master/docs/MANUAL.markdown#custom-databases).
+
+List of the command lines:
+```bash
+nohup kraken2-build --download-library bacteria --db bacteria --threads 2 &
+kraken2-build --download-taxonomy --db bacteria
+# python downloadfsacc.py
+for fname in downloadfsacc/*.fna; do kraken2-build --add-to-library $fname -db bacteria; done
+kraken2-build --build --db bacteria 
+tar --exclude */library -cvf bacteria.tar.gz bacteria
+```
+
+If `kraken2` crashes, there are a couple of changes you might need to do with the `kraken2` files:
+1. Edit the `rsync_from_ncbi.pl` file ([link](https://github.com/DerrickWood/kraken2/issues/518#issuecomment-955592369))
+2. Edit the `download_taxonomy.sh` to only keep `gb` and `wgs` in the subsection loop (maybe depend of your kraken version)
+
+### Notes
+
+`kraken2-build --download-library` downloads all genomes found in `assembly_summary.txt` for which assembly quality is `complete` or `genome`. This means that you can have NCBI assemblies for a specific taxid but genomes will not be added to the library. You can download all genomes for one specific taxid with this script (e.g _F. saccharivorans_ - taxid = [1150298](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=1150298)) 
+
+with `downloadfsacc.py`:
+```python
+import pandas as pd
+import os
+
+fname = 'bacteria/library/bacteria/assembly_summary.txt'
+
+with open(fname) as f:
+    l = next(f)
+    l = next(f)
+
+n = l[2:].strip().split()
+df = pd.read_csv(fname, sep='\t', names=n, error_bad_lines=False, comment='#')
+df = df[(df['taxid'] == 1150298) & (~ df['ftp_path'].isnull())]
+
+for url in df['ftp_path']:
+    url = url + '/' + os.path.basename(url) + '_genomic.fna.gz'
+    outfile = os.path.join('downloadfsacc', os.path.basename(url))
+    cmdline = f'wget {url} -O {outfile}'
+    os.system(cmdline)
+
+    cmdline = f'gunzip {outfile}'
+    os.system(cmdline)
+
+    clean = outfile[:-6] + 'clean.fna'
+    with open(outfile[:-3]) as f:
+        with open(clean, 'w') as o:
+            for line in f:
+                if line.startswith('>'):
+                    line = '>kraken:taxid|1150298|' + line[1:]
+                o.write(line)
+
+    os.remove(outfile[:-3])
+```
