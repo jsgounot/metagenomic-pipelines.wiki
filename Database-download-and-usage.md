@@ -173,6 +173,11 @@ aws configure --profile <PROFILE_NAME>
 
 Put your preferences, ex `ap-southeast-1` for region and `JSON` for format.
 
+You can list current profiles this way:
+```bash
+cat ~/.aws/credentials
+```
+
 You can then use the profile for queries:
 ```bash
 aws s3 ls s3://<S3_BUCKET_NAME>/<PATH> --profile <PROFILE_NAME>
