@@ -79,6 +79,8 @@ Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4)
 * [Concoct](https://github.com/BinPro/CONCOCT): Binning metagenomic contigs by coverage and composition ([paper](https://www.nature.com/articles/nmeth.3103))
 * [VAMB](https://github.com/RasmussenLab/vamb): Variational autoencoder for metagenomic binning ([paper](https://www.nature.com/articles/s41587-020-00777-4))
 * [Deepbin](https://github.com/ninashenker/deepbin): Improved Metagenomic Binning with Transformers ([biroxiv](https://www.biorxiv.org/content/10.1101/2022.02.12.479459v1))
+* [CH-Bin](https://github.com/kdsuneraavinash/CH-Bin) - metagenomic binning using convex-hull distance metric 
+* [GraphMB](https://github.com/MicrobialDarkMatter/GraphMB): Assembly Graph Metagenomic Binner
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
