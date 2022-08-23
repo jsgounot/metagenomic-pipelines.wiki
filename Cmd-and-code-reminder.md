@@ -18,7 +18,7 @@ tar -xvzf foo.tar.gz
 
 Make SVG files much better
 
-```
+```python
 import matplotlib as mpl
 mpl.rcParams['svg.fonttype'] = 'none' # Output SVG with text as text, not curves
 mpl.rcParams['savefig.transparent'] = True # Save w/ transparent background by default
@@ -28,7 +28,7 @@ mpl.rcParams['savefig.transparent'] = True # Save w/ transparent background by d
 
 Read from tar files
 
-```
+```python
 import tarfile
 import fnmatch
 
@@ -46,7 +46,7 @@ def read_from_tar(fname, pattern, sfun=None, ** kwargs):
 
 Read from scp
 
-```
+```python
 import pandas as pd
 import paramiko
 
