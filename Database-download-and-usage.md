@@ -95,12 +95,28 @@ Using [sra toolkits](https://github.com/ncbi/sra-tools) and fasterq-dump.
 
 # NCBI
 
+## To download species or genus specific genomes
+
 [ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): Scripts to download genomes from the NCBI FTP servers.
 
 Example:
 
 ```
 ncbi-genome-download --genera "Streptomyces coelicolor" bacteria
+```
+
+## To download NT
+
+First download `nt` (nucl) or `nr` (prot) [here](https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/). `nt` is 200Gb.
+
+```bash
+wget https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nt.gz
+```
+
+Then build the database
+
+```bash
+zcat nt.gz | makeblastdb -in - -dbtype nucl -out nt -title nt
 ```
 
 # CAZY (Carbohydrate-Active enZYmes Database)
