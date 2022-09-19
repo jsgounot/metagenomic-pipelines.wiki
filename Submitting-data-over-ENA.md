@@ -1,3 +1,5 @@
+## Submitting reads
+
 ### Overview 
 
 This page condense information to submit data on ENA (which is synchronized with SRA). You first need an ENA WebIn account. For CSB5 users, please ask for team's identifiers.
@@ -163,3 +165,31 @@ You might need to download sample information available on the WebIn portal in `
 ENA will send a warning email (to WebIn account's maintainers) if files are corrupt. Reupload corrupted files and correct md5 values [see this](https://ena-docs.readthedocs.io/en/latest/faq/runs.html#appendix-correcting-an-md5-value).
 
 Once your files are processed (usually one to a couple of days), your files are directly available on the projectID webpage (if public). You're done!
+
+## Submitting bins or MAGs
+
+[Official documentation](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome.html).
+
+Submitting bins or MAGs requires the [webin-cli](https://github.com/enasequence/webin-cli/releases/latest) tool. Note that ENA definition of a MAG differs a bit to usual definition. In there case a MAG is a dereplicated genome from a metagenomic study which show the highest level of quality and potential similarity with known genomes of a species ([see here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome.html)). You most likely want to upload binned metagenome instead, you can find the [official guide here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html).
+
+### Binned samples
+
+You first need to create a sample for **each of your bin** which is derived from your original reads sample and contain taxonomic information of your MAG. The derived sample should also reference the environmental sample (the one you create for your reads) in its description like this: `This sample represents a metagenomic bin from the metagenomic sample ERSXXXXX`. The checklist for a classic binned metagenome sample can be found [here](https://www.ebi.ac.uk/ena/browser/view/ERC000050). 
+
+For the taxonomic ID, you most likely need to provide an [environmental organism-level taxonomy](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-organism-level-taxonomy), unless you were able to isolate your MAG. This means that you need to register your sample like this: *uncultured mag_genus_name sp.* if you have the genus name. This identification must be with the most granular identification possible, up to Genus level, meaning that you should **not** specify the species. 
+
+To check whether your submit correct taxonomic information, you can query the [ENA API](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications) for taxonomic input. Here is an example of how to use it with python:
+
+```python
+import requests
+
+def search_ena_api(name):
+    name = name.replace(' ', '%20')
+    url = f'https://www.ebi.ac.uk/ena/taxonomy/rest/suggest-for-submission/{name}'
+    return  requests.get(url, headers={}, cookies={}, auth=()).json()
+    
+search_ena_api('uncultured Mitsuokella')    
+```
+
+This will also provide you the taxonomic ID. If you're not able to find your ID, you can check directly [on NCBI](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=uncultured+Mitsuokella+sp.).
+
