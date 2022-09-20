@@ -62,13 +62,13 @@ Note that uploaded data does not stay forever on their FTP server and will be re
 > in ENA itself. Once in ENA, data can be released immediately following
 > submission or can be held confidential prior to analysis and
 > literature publication if required.
-> 
+>
 > We expect any given data file to remain in a data upload area for no
 > longer than 2 months before the instruction is given by the user to
 > submit the file. While we attempt to remind users of this policy at
 > the 2 months time point we reserve the right to routinely delete any
 > data files that persist in them for more than 2 months.
-> 
+>
 > We place no absolute limit within the 2-month period on the total
 > volume of user data that may exist in a data upload area at any one
 > time and are keen to accommodate the largest submissions where
@@ -174,7 +174,15 @@ Submitting bins or MAGs requires the [webin-cli](https://github.com/enasequence/
 
 ### Binned samples
 
-You first need to create a sample for **each of your bin** which is derived from your original reads sample and contain taxonomic information of your MAG. The derived sample should also reference the environmental sample (the one you create for your reads) in its description like this: `This sample represents a metagenomic bin from the metagenomic sample ERSXXXXX`. The checklist for a classic binned metagenome sample can be found [here](https://www.ebi.ac.uk/ena/browser/view/ERC000050). 
+The procedure is as follow:
+1. Create your binned sample (with correct taxonomy) and submit the list
+2. Prepare the fasta file with the linked metadata and submit the list
+
+#### Samples creation
+
+You first need to create a sample for **each of your bin** which is derived from your original reads sample and contain taxonomic information of your bin, the ENA ID of your original sample and several descriptive values (completeness, contamination, sample origin, ...). The complete checklist for a classic binned metagenome sample can be found [here](https://www.ebi.ac.uk/ena/browser/view/ERC000050). 
+
+Note that the derived sample should reference the environmental sample (the one you create for your reads) in its description like this: `This sample represents a metagenomic bin from the metagenomic sample ERSXXXXX`. 
 
 For the taxonomic ID, you most likely need to provide an [environmental organism-level taxonomy](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-organism-level-taxonomy), unless you were able to isolate your MAG. This means that you need to register your sample like this: *uncultured mag_genus_name sp.* if you have the genus name. This identification must be with the most granular identification possible, up to Genus level, meaning that you should **not** specify the species. 
 
@@ -193,3 +201,194 @@ search_ena_api('uncultured Mitsuokella')
 
 This will also provide you the taxonomic ID. If you're not able to find your ID, you can check directly [on NCBI](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=uncultured+Mitsuokella+sp.).
 
+You can try to automate the process for all your bins like this:
+
+```python3
+'''
+You have to rerun this cell multiple times to deal with the remote disconnection
+'''
+
+import time
+
+ranks = ['division', 'phylum', 'class', 'order', 'family', 'genus'][::-1]
+lru_cache = {}
+
+def search_value(value):
+    if not isinstance(value, str): 
+        return None, None
+
+    if '_' in value:
+        value = value.split('_')[0]
+      
+    request = f'uncultured {value} sp.'
+    
+    if value in lru_cache:
+        return request, lru_cache[value]    
+    
+    try:
+        res = search_ena_api(request) or None
+    except requests.SSLError:
+        time.sleep(2)
+        res = search_ena_api(request) or None        
+        
+    lru_cache[value] = res
+    return request, res 
+
+# ---------------------------
+
+association = {}
+
+for idx, row in gtdb.iterrows():
+    row = row.to_dict()
+    name = row['name']
+    
+    print (name, end="\r")
+    
+    for rank in ranks:
+        value = row[rank]
+        request, res = search_value(value)
+        if res is None: continue
+            
+        clean_res = [subres for subres in res if subres['displayName'] == request]
+        assert value
+            
+        association[name] = clean_res[0]
+        
+    if name not in association:
+        association[name] = {
+            'taxId': 77133,
+            'scientificName': 'uncultured bacterium'
+        }
+
+print ({name: association[name] for name in list(association)[:5]})
+```
+
+In this case `gtdb` is a pandas dataframe with all ranks but I discovered running this code that only genus can be found. On jupyter, put `lru_cache` into another cell and rerun the code until completion (server returns SSLError sometimes). For missing sample, `uncultured bacterium` is provided.
+
+#### Generation of the samples xml file
+
+You then need to use all those information to generate the samples xml file. Here is a python template:
+
+```python3
+import xml.etree.cElementTree as ET
+
+def format_comcon(value):
+    value = float(value)
+    if not 0 <= value <= 100:
+        raise Exception(f'Value not inside [0-100]? Value: {value}')
+    if value == 100: return '100'
+    return f'{value:.2f}'
+
+def add_attribute(sattr, tag, value):
+    attr = ET.SubElement(sattr, 'SAMPLE_ATTRIBUTE')
+    ET.SubElement(attr, 'TAG').text = tag
+    ET.SubElement(attr, 'VALUE').text = value
+
+def xml_pretty_print(current, parent=None, index=-1, depth=0):
+    for i, node in enumerate(current):
+        xml_pretty_print(node, current, i, depth + 1)
+    if parent is not None:
+        if index == 0:
+            parent.text = '\n' + ('\t' * depth)
+        else:
+            parent[index - 1].tail = '\n' + ('\t' * depth)
+        if index == len(parent) - 1:
+            current.tail = '\n' + ('\t' * (depth - 1))
+
+# ----------------------------
+
+quality_value = {
+    'medium': 'Many fragments with little to no review of assembly other than reporting of standard assembly statistics',
+    'high': 'Multiple fragments where gaps span repetitive regions. Presence of the 23S, 16S and 5S rRNA genes and at least 18 tRNAs'
+}
+
+root = ET.Element("SAMPLE_SET")
+
+for sample in samples():
+    # assuming you have all samples information into a nested dict samples_data
+    sample_data = samples_data[sample]
+    name = sample_data ['name']
+    
+    sampleid = name.split('_')[0]
+    sname = str(association[name]['scientificName'])
+    sample = ET.SubElement(root, 'SAMPLE', alias=name)
+    
+    ET.SubElement(sample, 'TITLE').text = f'Human gut {name} {sname}'
+    
+    sname = ET.SubElement(sample, 'SAMPLE_NAME')
+    ET.SubElement(sname, 'TAXON_ID').text = str(association[name]['taxId'])
+    ET.SubElement(sname, 'SCIENTIFIC_NAME').text = str(association[name]['scientificName'])
+    
+    sample_derived = frep[name.split('_')[0]]
+    description = f'This sample represents a metagenomic bin from the metagenomic sample {sample_derived}'
+    ET.SubElement(sample, 'DESCRIPTION').text = description
+    
+    sattr = ET.SubElement(sample, 'SAMPLE_ATTRIBUTES')
+    add_attribute(sattr, 'project name', 'Singapore Platinum Metagenome Project')
+    add_attribute(sattr, 'sequencing method', 'Illumina HiSeq 4000;Oxford Nanopore MinION')
+    add_attribute(sattr, 'assembly software', 'OPERA-MS;0.9.0')
+    
+    quality = quality_value[samples_data['CheckMStatus'].lower()]
+    completeness = format_comcon(samples_data['Completness'])
+    contamination = format_comcon(samples_data['Contamination'])
+    
+    add_attribute(sattr, 'completeness score', f'{completeness}', '%')
+    add_attribute(sattr, 'completeness software', 'CheckM;1.04')
+    add_attribute(sattr, 'contamination score', f'{contamination}', '%')
+    add_attribute(sattr, 'binning software', 'metabat2;2.12.1')
+    add_attribute(sattr, 'assembly quality', quality)
+    add_attribute(sattr, 'investigation type', 'metagenome-assembled genome')
+    add_attribute(sattr, 'binning parameters', 'coverage and kmer')
+    add_attribute(sattr, 'taxonomic identity marker', 'multi markers approach')
+    add_attribute(sattr, 'taxonomic classification', 'GTDBTk;1.4.1')
+    add_attribute(sattr, 'isolation_source', 'human gut')
+    add_attribute(sattr, 'collection date', '2008')
+    add_attribute(sattr, 'geographic location (country and/or sea)', 'Singapore')
+    add_attribute(sattr, 'geographic location (latitude)', '1.290270', 'DD')
+    add_attribute(sattr, 'geographic location (longitude)', '103.851959', 'DD')
+    add_attribute(sattr, 'broad-scale environmental context', 'digestive tract environment')
+    add_attribute(sattr, 'local environmental context', 'human gut')
+    add_attribute(sattr, 'environmental medium', 'human stool')
+    add_attribute(sattr, 'sample derived from', sample_derived)
+    add_attribute(sattr, 'metagenomic source', 'human gut metagenome')
+    add_attribute(sattr, 'ENA-CHECKLIST', 'ERC000050')
+    
+# ----------------------------
+
+xml_pretty_print(root)
+tree = ET.ElementTree(root)
+tree.write("samples.xml",)
+```
+
+You generate a submission xml file:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<SUBMISSION>
+   <ACTIONS>
+      <ACTION>
+         <ADD/>
+      </ACTION>
+   </ACTIONS>
+</SUBMISSION>
+```
+
+And you're ready for **test** submission
+
+```bash
+curl -u username:password -F "SUBMISSION=@submission.xml" -F "SAMPLE=@sample.xml" "https://wwwdev.ebi.ac.uk/ena/submit/drop-box/submit/"
+```
+
+If results are good you can use the real submission
+
+```bash
+curl -u username:password -F "SUBMISSION=@submission.xml" -F "SAMPLE=@sample.xml" "https://www.ebi.ac.uk/ena/submit/drop-box/submit/" >> samples_ena_submission.res.xml
+```
+
+**Important:** You need to keep the receipt, it contains the ENA samples ID.
+
+You can also use the WebIn portal [as described in the doc](https://ena-docs.readthedocs.io/en/latest/submit/samples/programmatic.html).
+
+#### Submit manifest files
+
+This step is relatively simple, you can look [at the doc](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html#stage-2-prepare-the-files).
