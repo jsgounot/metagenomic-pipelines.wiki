@@ -391,4 +391,32 @@ You can also use the WebIn portal [as described in the doc](https://ena-docs.rea
 
 #### Submit manifest files
 
-This step is relatively simple, you can look [at the doc](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html#stage-2-prepare-the-files).
+You first need to create your manifest file fore each MAG following [the guideline](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html#manifest-file). Do not forget the <u>fasta</u> field where you put the path to the fast file <u>which must be compressed</u>. You also need to check that your sequences are valid for ENA (assembly names and sequences patterns) as provided by the guideline. Once this is done you can either validate and submit each sequence individually (see bellow) or [try a bulk submission](https://github.com/enasequence/ena-bulk-webincli) (I did not try this).
+
+You first need to validate and then submit your sequence using the [Webin-CLI](https://github.com/enasequence/webin-cli) tool based on Java. This process may take a bit of time (around a day for my 4.5K sequences with 8 CPUs on Ronin). Here is a snakemake pipeline which could be used:
+
+```python
+reports = glob_wildcards('mags/{sample}.fa.manifest.txt')
+
+rule all:
+	input:
+		expand('mags/{sample}.fa.manifest.txt.log.validate.txt', sample=reports.sample)
+
+rule validate:
+	input:
+		'mags/{sample}.fa.manifest.txt'
+	output:
+		'mags/{sample}.fa.manifest.txt.log.validate.txt'
+	shell:
+		'java -jar webin-cli-5.0.0.jar -username USERNAME -password PASSWORD -context genome -manifest {input} -validate > {output}'
+
+rule submit:
+	input:
+		'mags/{sample}.fa.manifest.txt'
+	output:
+		'mags/{sample}.fa.manifest.txt.log.submit.txt'
+	shell:
+		'java -jar webin-cli-5.0.0.jar -username USERNAME -password PASSWORD -context genome -manifest {input} -submit > {output}'
+```
+
+Where you have all your manifest files inside a directory like this `mags/{sample}.fa.manifest.txt`. Change the input from the `all` rule if you want to submit. Sometimes one MAG might fail because of server issue, therefore I do recommend using snakemake `--keep-going` option and relaunch the pipeline once finished for the remaining samples which failed. Once uploaded, your sequences are still displayed as `private` and you should one or two days for the samples and assemblies to be automatically changed to public and available.
