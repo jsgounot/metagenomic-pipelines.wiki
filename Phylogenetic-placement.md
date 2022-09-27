@@ -12,7 +12,7 @@ Phylogenetic placement / or identification of your MAGs.
 
 Use the GTDB database and pplacer to realize a careful placement of your sequences. Will also produce dereplication information using FastANI. Need a [GTDB database](https://data.gtdb.ecogenomic.org/releases/) to work.
 
-## Technical note (**older version of GTDB**)
+## Technical note (**older version of GTDBtk**)
 
 This tool uses [pplacer](https://github.com/matsen/pplacer) with the GTDB database, which leads to a very good placement but also require a lot of memory to store the complete phylogenetic tree (around 160Gb). An option allows to bypass this memory requirement by using a scratch dir where the database will be saved on disk and used like RAM : This is **EXTREMELY** ineffective and should be avoid. If possible, just use a r5.8xlarge AWS instance (256Gb memory). 
 
