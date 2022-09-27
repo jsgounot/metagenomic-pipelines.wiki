@@ -68,3 +68,10 @@ See [here](https://github.com/jsgounot/metagenomic-pipelines/wiki/Database-downl
 ### Other reading
 
 * [A Parsimony Approach to Biological Pathway Reconstruction/Inference for Genomes and Metagenomes](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465)
+
+### Other tools to test (maybe)
+
+* [RAPSearch](https://github.com/zhaoyanswill/RAPSearch2) used to look against KEGG database [[see here](https://www.nature.com/articles/s41586-021-03663-4)]
+* [MicrobeCensus](https://github.com/snayfach/MicrobeCensus) used to adjust KEGG results for average genome size [[see here](https://www.nature.com/articles/s41586-021-03663-4)]
+* [mRoast](https://rdrr.io/bioc/limma/man/roast.html): Differential abundance of KOs was further summarized at the module and pathway levels using (lima - R package)
+* **[FuncTree](https://bioviz.tokyo/functree/)** [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0126967): Looks really nice to use, project a tree based on KEGG results.
