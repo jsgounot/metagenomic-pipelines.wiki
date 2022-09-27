@@ -1,3 +1,5 @@
+I did not updated this page since a while and some elements might be outdated.
+
 Database of MAGs and related data. Some note:
 * A species is usually defined as a distance of 0.05 (95%). Mostly mash and after ANI value.
 * A non-redundant genome (strain?) is defined (in UHGG) as mash distance 0.001 (99.9%).
