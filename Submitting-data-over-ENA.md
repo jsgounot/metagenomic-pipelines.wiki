@@ -1,12 +1,10 @@
-## Submitting reads
-
 ### Overview 
 
-This page condense information to submit data on ENA (which is synchronized with SRA). You first need an ENA WebIn account. For CSB5 users, please ask for team's identifiers.
+This page is a guide to submitting data on ENA (which is synchronized with SRA). Data submission to ENA is usually done for reads, but you might need to submit your bins or MAGs as well. The first part of this guide is related to reads, the second one is for MAGs (in which I assume you already went though reads submission). You first need an ENA WebIn account. For CSB5 users, please ask for the team's identifiers.
 
 Submissions made through Webin are represented using a number of different metadata objects. Before submitting data to ENA, it is important to familiarise yourself with the ENA metadata model and what parts of your research project can be represented by which metadata objects. This will determine what you need to submit.
 
-For example, a publication is typically associated with a `study (project)`, sequenced source material is represented using `samples`, and sequencing experiment details are captured by the `experiment` object.
+For example, a publication is typically associated with a study (project), the sequenced source material is represented using samples, and sequencing experiment details are captured by the experiment object.
 
 Note that data files are also submitted by associating them with metadata objects. Sequence read data is associated with run objects while other data files are associated with analysis objects. The full metadata model with relationships between the different types of objects is illustrated below.
 
@@ -18,12 +16,14 @@ Note that data files are also submitted by associating them with metadata object
 * **Sample**: A sample contains information about the sequenced source material. Samples are associated with checklists, which define the fields used to annotate the samples. Samples are always associated with a taxon.
 * **Experiment**: An experiment contains information about a sequencing experiment including library and instrument details.
 * **Run**: A run is part of an experiment and refers to data files containing sequence reads.
-* **Analysis**: An analysis contains secondary analysis results derived from sequence reads (e.g. a genome assembly),
-* **Submission**: A submission contains submission actions to be performed by the archive. A submission can add more objects to the archive, update already submitted objects or make objects publicly available.
+* **Analysis**: An analysis contains secondary analysis results derived from sequence reads (e.g. a genome assembly).
+* **Submission**: A submission contains submission actions to be performed by the archive. A submission can add more objects to the archive, update already submitted objects, or make objects publicly available.
 
 ### Main portal
 
 Login [here](https://www.ebi.ac.uk/ena/submit/webin/) to access WebIn portal. Check this before going further down.
+
+## Submitting reads
 
 ### Major steps
 
@@ -37,23 +37,23 @@ This is done through the WebIn portal and is pretty straightforward.
 
 ### Register your samples
 
-ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your sample, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications). Fill the template and send it.
+ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your samples, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications). Fill out the template and send it.
 
-Note that just by registering your samples these will not be affiliated with a study or any data. The association of samples with a study happens in subsequent steps when you submit sequence data and point to your sample(s) from experiment object(s).
+Note that just by registering your samples these will not be affiliated with a study or any data. The association of samples with a study happens in subsequent steps when you submit sequence data and point to your sample(s) from the experiment object(s).
 
 ### Upload data (via ascp)
 
 #### Before anything
 
-You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. Here **upload** is as it says uploading your file (most likely read) to their temporary space, while **submit** is the process of linking your file(s) to one sample and project.
+You must upload data files into your private Webin file upload area at EMBL-EBI before you can submit the files through the Webin submission service. Here **upload** is as it says uploading your files (most likely reads) to their temporary space, while **submit** is the process of linking your file(s) to one sample and project.
 
 The most user-friendly approach is [Using Webin File Uploader](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-webin-file-uploader) but this approach asks you to transfer each file manually. This tutorial shows you how to send fastq batches using `aspera`, which is less user friendly, but much more convenient if your data are on a server and/or if you have a lot of files to send at once.
 
 [ENA official documentation for aspera](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html?highlight=aspera#using-aspera-ascp-command-line-program).
 
-You will also need sequencing [metadata for each of your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads/webin-cli.html#manifest-file), with some being constrained by specific values. These include  sequencing platform, instrument; insert size; library source, selection and strategy. When saved, reads will be linked to a `project` and `sample` you submitted before.
+You will also need [sequencing metadata for each of your reads](https://ena-docs.readthedocs.io/en/latest/submit/reads/webin-cli.html#manifest-file), with some being constrained by specific values. These include sequencing platform, instrument; insert size; library source, selection and strategy. When saved, reads will be linked to a `project` and `sample` you submitted before.
 
-Note that uploaded data does not stay forever on their FTP server and will be removed (~ 2 months) if they stay still here too long. The fastq files will be automatically removed on FTP, after ENA submission is complete.
+Note that uploaded data does not stay forever on their FTP server and will be removed (~ 2 months) if they stay there too long. The fastq files will be automatically removed on FTP, after ENA submission is completed.
 
 
 > The data upload areas are provided as a temporary place in which data
@@ -76,7 +76,7 @@ Note that uploaded data does not stay forever on their FTP server and will be re
 
 #### Preparing data
 
-It might be a good idea to not work on the fastq file itself but on symlink to avoid stupids mistake like erasing the initial fastq files. 
+It might be a good idea to not work on the fastq file itself but on symlink to avoid mistakes like erasing the initial fastq files. 
 
 ```
 ln -s /full/path/of/your/fastqs/*.fastq.gz /temporary/directory/
@@ -98,7 +98,7 @@ fi
 done
 ```
 
-This might take a while since `md5sum` needs to read each entire file once.
+This might take a while since `md5sum` needs to read each file entirely.
 
 #### Creating files list
 
@@ -115,7 +115,7 @@ Aspera `ascp` is a commercial file transfer protocol that may provide better tra
 
 #### Upload data over ascp
 
-Go to the folder where files are. One some server, you might need to create a screen to have a stable connection. Save the script below under `ena_submit.exp`  and if needed install `expect` on your terminal through apt. 
+Go to the folder where files are. One some server, you might need to create a screen to have a stable connection (should not be the case on AWS or Ronin). Save the script below under `ena_submit.exp`  and if needed, install `expect` on your terminal through apt. 
 
 [Script is based on this](https://bergmanlab.uga.edu/automating-ascp-based-submission-of-ngs-data-to-ena-using-expect/). This is based on `ascp version 3.*`, does not work with version `4+`.
 
@@ -154,7 +154,7 @@ Wait that upload is completed.
 
 #### Check your data
 
-You can check the files are correctly uploaded checking directly on the FTP server using your WebIN identifiers and using the `webin.ebi.ac.uk` host name (with filezilla for example).
+You can check the files are correctly uploaded checking directly on the FTP server using your WebIN identifiers and the `webin.ebi.ac.uk` as host name (with filezilla for example).
 
 ### Submit your reads
 
@@ -164,13 +164,13 @@ You might need to download sample information available on the WebIn portal in `
 
 ENA will send a warning email (to WebIn account's maintainers) if files are corrupt. Reupload corrupted files and correct md5 values [see this](https://ena-docs.readthedocs.io/en/latest/faq/runs.html#appendix-correcting-an-md5-value).
 
-Once your files are processed (usually one to a couple of days), your files are directly available on the projectID webpage (if public). You're done!
+Once your files are processed (usually one to a couple of days), your files are directly available on the projectID webpage (if public). Congratulation, you did it!
 
-## Submitting bins or MAGs
+## Submitting assemblies (bins, MAGs or other)
 
 [Official documentation](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome.html).
 
-Submitting bins or MAGs requires the [webin-cli](https://github.com/enasequence/webin-cli/releases/latest) tool. Note that ENA definition of a MAG differs a bit to usual definition. In there case a MAG is a dereplicated genome from a metagenomic study which show the highest level of quality and potential similarity with known genomes of a species ([see here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome.html)). You most likely want to upload binned metagenome instead, you can find the [official guide here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html).
+Submitting bins or MAGs requires the [webin-cli](https://github.com/enasequence/webin-cli/releases/latest) tool. Note that ENA definition of a MAG differs a bit to the usual definition. In their dictionary, a MAG is a dereplicated genome from a metagenomic study which show the highest level of quality and potential similarity with known genomes of a species ([see here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome.html)). You most likely want to upload binned metagenome(s) instead, you can find the [official guide here](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html). The procedure described below is for binned metagenomes.
 
 ### Binned samples
 
@@ -180,13 +180,13 @@ The procedure is as follow:
 
 #### Samples creation
 
-You first need to create a sample for **each of your bin** which is derived from your original reads sample and contain taxonomic information of your bin, the ENA ID of your original sample and several descriptive values (completeness, contamination, sample origin, ...). The complete checklist for a classic binned metagenome sample can be found [here](https://www.ebi.ac.uk/ena/browser/view/ERC000050). 
+ENA requests to create a sample for **each for your bin** which will act as link between your original sample (containing the reads) and your assembly. This sample contains taxonomic information of your bin, the ENA ID of your original sample and several descriptive values (completeness, contamination, sample origin, ...). The complete checklist for a classic binned metagenome sample can be found [here](https://www.ebi.ac.uk/ena/browser/view/ERC000050). 
 
-Note that the derived sample should reference the environmental sample (the one you create for your reads) in its description like this: `This sample represents a metagenomic bin from the metagenomic sample ERSXXXXX`. 
+Note that the derived sample must also reference the environmental sample (the one you create for your reads) in <u>its description</u> like this: `This sample represents a metagenomic bin from the metagenomic sample ERSXXXXX`. 
 
-For the taxonomic ID, you most likely need to provide an [environmental organism-level taxonomy](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-organism-level-taxonomy), unless you were able to isolate your MAG. This means that you need to register your sample like this: *uncultured mag_genus_name sp.* if you have the genus name. This identification must be with the most granular identification possible, up to Genus level, meaning that you should **not** specify the species. 
+For the taxonomic ID, you most likely need to provide an [environmental organism-level taxonomy](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-organism-level-taxonomy), unless you were able to isolate the organism linked to your MAG. The identification must be with the most granular identification possible, up to Genus level, meaning that you should **not** specify the species. This means that you need to register your sample like this: *uncultured mag_genus_name sp.* While ENA guideline suggests you should be able to do something like *uncultured family-rank-level sp.* when genus is missing, it looks like from my experience that this is not a correct taxonomic rank for NCBI (while genus level is). Therefore, if you don't have the genus name, you will most likely use *uncultured bacterium*.  If you're not able to find your ID, you can check directly [on NCBI](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=uncultured+Mitsuokella+sp.).
 
-To check whether your submit correct taxonomic information, you can query the [ENA API](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications) for taxonomic input. Here is an example of how to use it with python:
+To automatically check whether you submit a correct taxonomy, you can query the [ENA API](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications) for taxonomic input. Here is an example of how to do it with python:
 
 ```python
 import requests
@@ -194,12 +194,12 @@ import requests
 def search_ena_api(name):
     name = name.replace(' ', '%20')
     url = f'https://www.ebi.ac.uk/ena/taxonomy/rest/suggest-for-submission/{name}'
-    return  requests.get(url, headers={}, cookies={}, auth=()).json()
+    return requests.get(url, headers={}, cookies={}, auth=()).json()
     
 search_ena_api('uncultured Mitsuokella')    
 ```
 
-This will also provide you the taxonomic ID. If you're not able to find your ID, you can check directly [on NCBI](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=uncultured+Mitsuokella+sp.).
+This will also provide you the taxonomic ID. 
 
 You can try to automate the process for all your bins like this:
 
@@ -263,11 +263,11 @@ for idx, row in gtdb.iterrows():
 print ({name: association[name] for name in list(association)[:5]})
 ```
 
-In this case `gtdb` is a pandas dataframe with all ranks but I discovered running this code that only genus can be found. On jupyter, put `lru_cache` into another cell and rerun the code until completion (server returns SSLError sometimes). For missing sample, `uncultured bacterium` is provided.
+In this case `gtdb` is a pandas dataframe with all ranks. On jupyter, put `lru_cache` into another cell and rerun the code until completion (server returns SSLError sometimes). For missing sample, `uncultured bacterium` is provided. As indicated before, this script only returned genus level taxonomy when I used it.
 
 #### Generation of the samples xml file
 
-You then need to use all those information to generate the samples xml file. Here is a python template:
+You then need to use all those information to generate the samples xml file. ENA is very sensitive during fields validation (must be the exact sentence, number formatting, ...). Here is a python template which should format correctly all fields:
 
 ```python3
 import xml.etree.cElementTree as ET
@@ -360,7 +360,7 @@ tree = ET.ElementTree(root)
 tree.write("samples.xml",)
 ```
 
-You generate a submission xml file:
+You generate a generic submission xml file:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -373,13 +373,13 @@ You generate a submission xml file:
 </SUBMISSION>
 ```
 
-And you're ready for **test** submission
+And you're ready for the **test** submission:
 
 ```bash
 curl -u username:password -F "SUBMISSION=@submission.xml" -F "SAMPLE=@sample.xml" "https://wwwdev.ebi.ac.uk/ena/submit/drop-box/submit/"
 ```
 
-If results are good you can use the real submission
+If results are good, you can do the real submission:
 
 ```bash
 curl -u username:password -F "SUBMISSION=@submission.xml" -F "SAMPLE=@sample.xml" "https://www.ebi.ac.uk/ena/submit/drop-box/submit/" >> samples_ena_submission.res.xml
@@ -391,9 +391,9 @@ You can also use the WebIn portal [as described in the doc](https://ena-docs.rea
 
 #### Submit manifest files
 
-You first need to create your manifest file fore each MAG following [the guideline](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html#manifest-file). Do not forget the <u>fasta</u> field where you put the path to the fast file <u>which must be compressed</u>. You also need to check that your sequences are valid for ENA (assembly names and sequences patterns) as provided by the guideline. Once this is done you can either validate and submit each sequence individually (see bellow) or [try a bulk submission](https://github.com/enasequence/ena-bulk-webincli) (I did not try this).
+This is the last step. You first need to create your manifest file fore each MAG following [the guideline](https://ena-docs.readthedocs.io/en/latest/submit/assembly/metagenome/binned.html#manifest-file). Do not forget the <u>fasta</u> field where you put the path of the fasta file <u>which must be compressed</u>. You also need to check that your sequences are valid for ENA (assembly names and sequence patterns) as provided by the guideline. Once this is done you can either validate and submit each sequence individually (see below) or [try a bulk submission](https://github.com/enasequence/ena-bulk-webincli) (I did not try this).
 
-You first need to validate and then submit your sequence using the [Webin-CLI](https://github.com/enasequence/webin-cli) tool based on Java. This process may take a bit of time (around a day for my 4.5K sequences with 8 CPUs on Ronin). Here is a snakemake pipeline which could be used:
+You first need to validate and then submit your sequence using the [Webin-CLI](https://github.com/enasequence/webin-cli) tool based on Java. This process may take a while (around a day for my 4.5K sequences with 8 CPUs on Ronin). Here is a snakemake pipeline which could be used:
 
 ```python
 reports = glob_wildcards('mags/{sample}.fa.manifest.txt')
@@ -419,4 +419,6 @@ rule submit:
 		'java -jar webin-cli-5.0.0.jar -username USERNAME -password PASSWORD -context genome -manifest {input} -submit > {output}'
 ```
 
-Where you have all your manifest files inside a directory like this `mags/{sample}.fa.manifest.txt`. Change the input from the `all` rule if you want to submit. Sometimes one MAG might fail because of server issue, therefore I do recommend using snakemake `--keep-going` option and relaunch the pipeline once finished for the remaining samples which failed. Once uploaded, your sequences are still displayed as `private` and you should one or two days for the samples and assemblies to be automatically changed to public and available.
+Where you have all your manifest files inside a directory like this `mags/{sample}.fa.manifest.txt`. Replace `validate` to `submit` in the input from the `all` rule if you want to submit. Sometimes one MAG might fail because of server issue, therefore I do recommend using snakemake `--keep-going` option and relaunch the pipeline once finished for the remaining samples which failed. Once uploaded, your sequences are still displayed as `private` and you should one or two days for the samples and assemblies to be automatically changed to public and available.
+
+You're finally done. You should receive a long email from ENA with all your submission IDs. Once updated in the ENA website, you should see your MAGs in the `Related ENA records` sections as `Analysis`.
