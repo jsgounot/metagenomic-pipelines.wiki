@@ -1,5 +1,7 @@
 ### Introduction
 
+This post was originally designed to describe `MDS` but I later used it to discuss all dimensions reduction methods.
+
 MDS is a non-linear technique for embedding data in a lower-dimensional space. It's similar to a PCA (it actually include the PCA), **however it works with non Euclidian distances such as similarity values** [which make MDS suitable to explore relationships of a dataset based on pairwise distances](https://stats.stackexchange.com/questions/87681/performing-pca-with-only-a-distance-matrix). [See here for more details on MDS vs PCA](https://stats.stackexchange.com/questions/14002/whats-the-difference-between-principal-component-analysis-and-multidimensional/132731#132731). 
 
 Euclidian distance is a distance value between two point in an Euclidian space. It can be calculated by comparing a pair of values (for example expression level of 2 genes between two samples) using Pythagore's theorem. It is the base of **PCA** or **Principal <u>component</u> analysis** and this is why you can use PCA to explore distance between samples based on **values mesured for different features (such as gene expression level)**. 
@@ -16,7 +18,7 @@ As strange as it seems, [there are different ways to implement PCoA](https://git
 
 MDS generates a stress value relative to how much the data actually fit correctly the input distances or not. To be coherent and useful, the stress value should be normed **which is for now not the case in scikit** (only raw value is available). [Look at this PR (last one from a serie) about this](https://github.com/scikit-learn/scikit-learn/pull/18094). Until a normed stress value is available, it might be better to use either R or use [custom code](https://stackoverflow.com/a/64271501/5016055) to calculate this value which should be needed for publication. 
 
-### Other tool
+### t-SNE
 
 I recently see a nature paper using `t-SNE` instead of PCA, which supposedly is much more accurate than PCA, especially for local (or neighbors) relationship. You can have a look [here](https://medium.com/analytics-vidhya/pca-vs-t-sne-17bcd882bf3d). Some people say that it should entirely replace PCA, but as usual it depends of what you're looking for and your dataset, [here is an interesting answer](https://stats.stackexchange.com/questions/238538/are-there-cases-where-pca-is-more-suitable-than-t-sne/249520#249520) to use cases between the two methods. Note that t-SNE does not preserve entirely preserve the global relationship of your dataset and is not deterministic, meaning you can run two runs with the same dataset and have (slightly) different results.
 
