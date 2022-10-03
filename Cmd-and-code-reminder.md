@@ -18,7 +18,7 @@ Compress all directories:
 for fname in *; do tar cfv - $fname | pigz -9 -p 32 > $fname.tar.gz; done
 ```
 
-Check tar.gz completeness [[link](https://stackoverflow.com/questions/2001709/how-to-check-if-a-unix-tar-gz-file-is-a-valid-file-without-uncompressing)]. Result must be 0.
+[Check tar.gz completeness](https://stackoverflow.com/questions/2001709/how-to-check-if-a-unix-tar-gz-file-is-a-valid-file-without-uncompressing)]. Result must be 0.
 
 ```bash
 for fname in *.tar.gz; do gunzip -t $fname; echo $fname $?; done
