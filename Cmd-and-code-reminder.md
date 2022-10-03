@@ -14,7 +14,7 @@ tar -xvzf foo.tar.gz
 
 Compress all directories:
 
-```
+```bash
 for fname in *; do tar cfv - $fname | pigz -9 -p 32 > $fname.tar.gz; done
 ```
 
