@@ -30,6 +30,12 @@ Second check
 for fname in *.tar.gz; do gunzip -c $fname | tar -t > /dev/null; echo $fname $?; done
 ```
 
+List tar.gz content
+
+```bash
+tar -ztvf fname.tar.gz
+```
+
 [Find the biggest file in a directory](https://unix.stackexchange.com/questions/140367/finding-all-large-files-in-the-root-filesystem).
 
 ```bash
