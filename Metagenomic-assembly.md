@@ -41,6 +41,7 @@ Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4)
 * [MetaCompass](https://github.com/marbl/MetaCompass/wiki): Reference-based Assembly Using MetaCompass [**SR**, **REF**]
 * [MetaIDBA](https://github.com/loneknightpy/idba): IDBA is the basic iterative de Bruijn graph assembler for second-generation sequencing reads [**SR**]
 * [rust-mdbg](https://github.com/ekimb/rust-mdbg/):  minimizer-space de Bruijn graphs (mdBG) for whole genome assembly [**LR**]
+* [MetaTrass](https://onlinelibrary.wiley.com/doi/10.1002/imt2.46): A high-quality metagenome assembler of the human gut microbiome by cobarcoding sequencing reads
 
 ## Isolate assemblers as part of a metagenome assembly pipeline
 
@@ -71,6 +72,7 @@ Tools which can be used after identification of reads specific to one bin for ex
 
 Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4) for binners comparison and metric. Be aware that CAMI compares both binners and binners wrap at the same time, with pre-treatment and without post-filtering ([see VAMB response](https://github.com/RasmussenLab/vamb/blob/master/doc/CAMI2.md)).
 
+* [LRBinner](https://almob.biomedcentral.com/articles/10.1186/s13015-022-00221-z): Binning **long reads** in metagenomics datasets using composition and coverage information.
 * [Binny](https://github.com/a-h-b/binny): An automated binning algorithm to recover high-quality genomes from complex metagenomic datasets
 * [SemiBin](https://github.com/BigDataBiology/SemiBin): A deep siamese neural network improves metagenome-assembled genomes in microbiome datasets across different environments ([paper](https://www.nature.com/articles/s41467-022-29843-y))
 * [MetaBinner](https://github.com/ziyewang/MetaBinner): a high-performance and stand-alone ensemble binning method to recover individual genomes from complex microbial communities (perform well on CAMI datasets). [Does not work with low abundance / low diversity samples](https://github.com/ziyewang/MetaBinner/issues/9).
@@ -81,7 +83,7 @@ Look at the [CAMI challenge](https://www.nature.com/articles/s41592-022-01431-4)
 * [Deepbin](https://github.com/ninashenker/deepbin): Improved Metagenomic Binning with Transformers ([biroxiv](https://www.biorxiv.org/content/10.1101/2022.02.12.479459v1))
 * [CH-Bin](https://github.com/kdsuneraavinash/CH-Bin) - metagenomic binning using convex-hull distance metric 
 * [GraphMB](https://github.com/MicrobialDarkMatter/GraphMB): Assembly Graph Metagenomic Binner
-* [BinSPreader](https://pubmed.ncbi.nlm.nih.gov/35992057/): Refine binning results for fuller MAG reconstruction 
+* [BinSPreader](https://www.cell.com/iscience/fulltext/S2589-0042(22)01042-2): Refine binning results for fuller MAG reconstruction 
 
 **Note**: You can run multiple binners and fuse results together, see [metaWRAP](https://github.com/bxlab/metaWRAP) pipeline for example.
 
