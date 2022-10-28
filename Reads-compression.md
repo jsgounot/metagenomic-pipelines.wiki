@@ -30,7 +30,9 @@ Note that NanoSpring took about **12H** with **16CPUs** to be able to produce th
 
 #### Illumina vs Nanopore
 
-The compression ratio vary regarding input files. It is supposedly higher for tool which do assembly followed by mapping (such as Nanospring). In the case of Spring, I found out that compression rate is much better for Illumina (paired-end) reads (average 3.5) compared to Nanopore reads (average 1.7).
+The compression ratio vary regarding input files. In the case of Spring, I found out that compression rate is much better for Illumina (paired-end) reads (average 3.5) compared to Nanopore reads (average 1.7).
+
+The compression rate might be much better with some tools depending of your data. It is supposedly higher for reference or pseudo reference-based tools (such as Nanospring which produce an assembly first and map your reads against it).
 
 ### Other tools and reviews :
 
