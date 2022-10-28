@@ -28,6 +28,8 @@ I tried with one file:
 
 Note that NanoSpring took about **12H** with **16CPUs** to be able to produce the compressed file. Decompression is very fast (<2m).
 
+#### Illumina vs Nanopore
+
 The compression ratio vary regarding input files. It is supposedly higher for tool which do assembly followed by mapping (such as Nanospring). In the case of Spring, I found out that compression rate is much better for Illumina (paired-end) reads (average 3.5) compared to Nanopore reads (average 1.7).
 
 ### Other tools and reviews :
