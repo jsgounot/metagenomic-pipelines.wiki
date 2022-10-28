@@ -1,4 +1,4 @@
-Reads compression for storage. I need a tool which allows better compression that gzip.
+Reads compression for storage purpose. I need a tool which allows better compression that gzip.
 
 Several aspects to consider:
 * Speed and compression rate
@@ -6,25 +6,11 @@ Several aspects to consider:
 * Reliable tool
 * Should be able to handle both short and long reads
 * Should be able to handle fastq.gz input
-* Ability to produce the same exact output for safety check (using zcmp or cmp)
+* Need to check that output == input (using zcmp or cmp)
 
-### Reviews :
+### What I am currently using
 
-* [This (old) subject on biostar](https://www.biostars.org/p/163645/)
-
-### Tested tools :
-
-#### [lfqc](https://github.com/mariusmni/lfqc) **[bad]**
-
-- Never ending decompression with my test data.
-- [Issues with some reads](https://github.com/mariusmni/lfqc/issues/5)
-
-#### [Alapy](https://github.com/ALAPY/alapy_arc) **[bad]**
-
-- Private code and ALAPY no longer exist
-- Free version is limited to one instance running at one time
-
-#### [Spring](https://github.com/shubhamchandak94/Spring) **[looks good]**
+I'm using [Spring](https://github.com/shubhamchandak94/Spring) for now. It allows both short and long reads. I do not use NanoSpring though (see below why). 
 
 - Fulfill almost everything
 - Have a conda repository
@@ -42,7 +28,23 @@ I tried with one file:
 
 Note that NanoSpring took about **12H** with **16CPUs** to be able to produce the compressed file. Decompression is very fast (<2m).
 
-### **Not** tested tools :
+The compression ratio vary regarding input files. It is supposedly higher for tool which do assembly followed by mapping (such as Nanospring). In the case of Spring, I found out that compression rate is much better for Illumina (paired-end) reads (average 3.5) compared to Nanopore reads (average 1.7).
+
+### Other tools and reviews :
+
+* [This (old) subject on biostar](https://www.biostars.org/p/163645/)
+
+#### [lfqc](https://github.com/mariusmni/lfqc) **[bad]**
+
+- Never ending decompression with my test data.
+- [Issues with some reads](https://github.com/mariusmni/lfqc/issues/5)
+
+#### [Alapy](https://github.com/ALAPY/alapy_arc) **[bad]**
+
+- Private code and ALAPY no longer exist
+- Free version is limited to one instance running at one time
+
+#### **Not** tested tools :
 
 * [LFastqC](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224806) [github](https://github.uconn.edu/sya12005/LFastqC)
 * [MZPAQ](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6547476/)
