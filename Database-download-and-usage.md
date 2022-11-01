@@ -95,6 +95,10 @@ Using [sra toolkits](https://github.com/ncbi/sra-tools) and fasterq-dump.
 
 # NCBI
 
+## To download a list of accession
+
+Use [NCBI dataset](https://www.ncbi.nlm.nih.gov/datasets/) like suggested [here](https://www.biostars.org/p/344959/). You have an online version but also a CLI which is fast, available [on conda](https://anaconda.org/conda-forge/ncbi-datasets-cli) and works well.
+
 ## To download species or genus specific genomes
 
 [ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): Scripts to download genomes from the NCBI FTP servers.
