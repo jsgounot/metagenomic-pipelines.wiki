@@ -49,7 +49,7 @@ Potential tools or pipelines:
 Not very convincing tools:
 * [enrichM](https://github.com/geronimp/enrichM) but is [bugged](https://github.com/geronimp/enrichM/issues/125)
 * [gapseq](https://github.com/jotech/gapseq) : Take 4 hours to run the pipeline on one single MAG
-* [carveme](https://github.com/cdanielmachado/carveme) : [Need to use](https://carveme.readthedocs.io/en/latest/usage.html) the [IBM academic initiative](https://academic.ibm.com/a2mt/email-auth) to use this ([CPLEX](https://www.ibm.com/docs/en/icos/12.7.1.0?topic=cplex-setting-up-python-api))
+* [carveme](https://github.com/cdanielmachado/carveme) : [Need to use](https://carveme.readthedocs.io/en/latest/usage.html) the [IBM academic initiative](https://academic.ibm.com/a2mt/email-auth) to use this ([CPLEX](https://www.ibm.com/docs/en/icos/12.7.1.0?topic=cplex-setting-up-python-api)). [See this](https://www.nature.com/articles/s41559-022-01936-3) as well.
 
 ### Post prediction tools:
 
