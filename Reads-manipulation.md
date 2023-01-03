@@ -67,3 +67,25 @@ for read in bamfile.fetch(until_eof=True):
 bamfile.close()
 outfile.close()
 ```
+
+### Basic reads stats using [bionumpy](https://bionumpy.github.io/bionumpy/menu.html)
+
+Done on version 0.2.11, 3 time faster than my regular python code.
+
+```python3
+from collections import Counter
+import bionumpy as bnp
+import numpy as np
+
+counter_array = lambda array: Counter(dict(zip(* np.unique(array, return_counts=True))))
+
+f = bnp.open(fname)
+quality = Counter()
+size    = Counter()
+
+for chunk in f:
+    quality += counter_array(chunk.quality)
+    size    += counter_array(chunk.sequence.shape[1])
+    
+print (quality, size)
+```
