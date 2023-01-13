@@ -89,3 +89,25 @@ for chunk in f:
     
 print (quality, size)
 ```
+
+### QScore basic manipulation
+
+- [Illumina explanation](https://www.illumina.com/documents/products/technotes/technote_Q-Scores.pdf)
+- [Another webpost](https://labs.epi2me.io/quality-scores/)
+
+```python3
+# https://labs.epi2me.io/quality-scores/
+
+import math
+
+def error_prob_2_qscore(error_prob):
+    return -10 * math.log10(error_prob)
+
+def qscore_2_error_prob(qscore):
+    return pow(10, (-qscore / 10))
+
+def basecall_accuracy(error_prob):
+    return f'{100 - (error_prob * 100)}%'
+
+basecall_accuracy(qscore_2_error_prob(30))
+```
