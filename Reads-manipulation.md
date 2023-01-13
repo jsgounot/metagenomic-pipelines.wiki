@@ -96,8 +96,6 @@ print (quality, size)
 - [Another webpost](https://labs.epi2me.io/quality-scores/)
 
 ```python3
-# https://labs.epi2me.io/quality-scores/
-
 import math
 
 def error_prob_2_qscore(error_prob):
