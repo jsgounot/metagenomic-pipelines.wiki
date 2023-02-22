@@ -1,3 +1,14 @@
+### Quick genomes annotation
+
+Available tools:
+* [Prokka](https://github.com/tseemann/prokka)
+* [Prodigal](https://github.com/hyattpd/Prodigal)
+* [Bakta](https://github.com/oschwengers/bakta)
+
+[A review of multiple tools](https://academic.oup.com/bioinformatics/article/38/5/1198/6454948) [March 2022].
+
+### Pathway analysis
+
 Functional pathway analysis based on protein / genes orthologs **or** reads mapping. Some database can be used in both ways (for example one can blast MAGs or map reads against the KEGG gene database). Some methods such as Humann3 are reads only. A more classical way is to annotate your genome / MAGs and use annotations output as proxy for pathway reconstruction.
 
 Note that there are several database:
