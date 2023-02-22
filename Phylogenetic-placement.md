@@ -26,4 +26,22 @@ gtdbtk classify_wf --genome_dir genomes/ --out_dir outdir/ --cpus 32 --pplacer_c
 
 ## Post treatment
 
-I pushed some scripts which could be useful for post-processing analyses [here](https://github.com/jsgounot/BioScripts/tree/main/GTDBTk).
+I pushed some scripts which could be useful for post-processing analyses [here](https://github.com/jsgounot/BioScripts/tree/main/GTDBTk). But this is a short snippet to parse results tables:
+
+```python3
+fname = 'gtdbtk.bac120.summary.tsv'
+bac = pd.read_csv(fname, sep='\t')
+
+fname = 'gtdbtk.ar53.summary.tsv'
+arc = pd.read_csv(fname, sep='\t')
+
+df = pd.concat((arc, bac))
+
+def getspecies(cl):
+    if cl.startswith('Unclassified'): return 'Unclassified'
+    cl = dict(e.split('__') for e in cl.split(';'))
+    return cl.get('s', 'Unclassified')   
+
+df['species'] = df['classification'].apply(getspecies)
+print (df)
+```
