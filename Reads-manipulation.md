@@ -109,3 +109,12 @@ def basecall_accuracy(error_prob):
 
 basecall_accuracy(qscore_2_error_prob(30))
 ```
+
+### Reads simulation
+
+Tools:
+* [pbsim3](https://github.com/yukiteruono/pbsim3) [pacbio]
+* [badreads](https://github.com/rrwick/Badread) [nanopore]
+* [art](https://www.niehs.nih.gov/research/resources/software/biostatistics/art/index.cfm) [illumina]
+* [insilicoseq](https://github.com/HadrienG/InSilicoSeq) [illumina but w/o insert size param]
+* [hifi simulation using bbmap - from hifiasm](https://github.com/chhylp123/hifiasm/issues/33) [hifi]
