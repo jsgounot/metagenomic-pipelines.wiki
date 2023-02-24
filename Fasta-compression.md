@@ -14,7 +14,7 @@ Using a 1000 metagenome sequences.
 
 Gzip compression level 9 has been used. 
 
-### Code 
+### F2Bit example code 
 
 Fast 2bit compression of all fasta within a directory with [parallel](http://manpages.ubuntu.com/manpages/artful/man1/parallel.1.html) and [pigz](https://zlib.net/pigz/) with 16 cores:
 
@@ -31,3 +31,4 @@ rm yourdir/*.2bit
 ### Not tested
 
 * [DELIMINATE—a fast and efficient method for loss-less compression of genomic sequences: Sequence analysis ](https://academic.oup.com/bioinformatics/article/28/19/2527/289087)
+* [NAF](https://github.com/KirillKryukov/naf): **You should look at this**.
