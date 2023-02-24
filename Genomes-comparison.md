@@ -27,6 +27,17 @@ You can quickly retrieve the best result (the one with the minimum mash distance
 zcat dist.d01.tsv.gz | sort -nk3 | head
 ```
 
+### About sourmash
+
+This is a nice update to mash using SBT-minhash, including multiple features:
+* Containment 
+* Scalability
+* You can update a previously built sketch
+* There are multiple function such as reads classification 
+
+Issue:
+* [So far only one genome at a time](https://github.com/sourmash-bio/sourmash/issues/2069).
+
 ## Fasta / species finer comparison
 
 * [FastANI](https://github.com/ParBLiSS/FastANI): Fast Whole-Genome Similarity (ANI) estimation. Slower than MinHash protocols.
