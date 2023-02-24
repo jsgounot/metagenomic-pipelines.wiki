@@ -22,6 +22,10 @@ MDS generates a stress value relative to how much the data actually fit correctl
 
 I recently see a nature paper using `t-SNE` instead of PCA, which supposedly is much more accurate than PCA, especially for local (or neighbors) relationship. You can have a look [here](https://medium.com/analytics-vidhya/pca-vs-t-sne-17bcd882bf3d). Some people say that it should entirely replace PCA, but as usual it depends of what you're looking for and your dataset, [here is an interesting answer](https://stats.stackexchange.com/questions/238538/are-there-cases-where-pca-is-more-suitable-than-t-sne/249520#249520) to use cases between the two methods. Note that t-SNE does not preserve entirely preserve the global relationship of your dataset and is not deterministic, meaning you can run two runs with the same dataset and have (slightly) different results.
 
+### UMAP
+
+**See John slides from 23. Feb 2023**. UMAP looks a similar method to t-SNE but focusing more on the global structure rather than the local relationship. Should also be faster.
+
 ### Main resources
 
 * [Skbio PCoA](http://scikit-bio.org/docs/0.5.4/generated/generated/skbio.stats.ordination.pcoa.html)
