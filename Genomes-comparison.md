@@ -41,6 +41,7 @@ Issue:
 ## Fasta / species finer comparison
 
 * [FastANI](https://github.com/ParBLiSS/FastANI): Fast Whole-Genome Similarity (ANI) estimation. Slower than MinHash protocols.
+* [SKANI](https://github.com/bluenote-1577/skani): Accurate, fast nucleotide identity calculation for MAGs and databases
 
 [See also metagenome dereplication](https://github.com/jsgounot/metagenomic-pipelines/wiki/Metagenomic-Assembly#dereplication)
 
