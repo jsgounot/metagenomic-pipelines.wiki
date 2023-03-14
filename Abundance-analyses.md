@@ -2,6 +2,10 @@
 
 Classification tools aim to provide an accurate estimation of the species content based on one sample reads set, often associated with kmer comparison.
 
+### Pipelines:
+
+* [Nextflow tax profiler](https://nf-co.re/taxprofiler).
+
 ### Reviews :
 
 * [Species classifier choice is a key consideration when analysing low-complexity food microbiome data](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-018-0437-0)
