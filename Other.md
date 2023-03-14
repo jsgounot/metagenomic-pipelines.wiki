@@ -40,7 +40,6 @@ Mapping reads using `minimap2` for example (long or short) and detecting multi-m
 * [Analysis of Phylogenetics and Evolution (APE)](https://www.rdocumentation.org/packages/ape/versions/5.5): PCA and other methods [[see here](https://www.nature.com/articles/s41586-021-03663-4)]
 * Use of UniFrac distance [paper](https://www.nature.com/articles/ismej2010133): Beta diversity of a sample using phylogeny information. [Can be done using python](http://scikit-bio.org/docs/0.4.2/generated/generated/skbio.diversity.beta.unweighted_unifrac.html).
 
-### Taxonomy
+### Statistics
 
-* [Kaiju](https://github.com/bioinformatics-centre/kaiju)
-* [RDP](https://rdp.cme.msu.edu/tutorials/classifier/classifer_cover_page.html): For 16S sequencing with [dada2](http://benjjneb.github.io/dada2/assign.html)
+* [A Practical Guide to Statistical Power and Sample Size Calculations in R](https://cran.r-project.org/web/packages/pwrss/vignettes/examples.html).
