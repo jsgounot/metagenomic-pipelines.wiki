@@ -5,6 +5,7 @@
 ## Journal reviews
 
 * [A review of computational tools for generating metagenome-assembled genomes from metagenomic sequencing data](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8640167/)
+* [Benchmarking genome assembly methods on metagenomic sequencing data](https://academic.oup.com/bib/advance-article-abstract/doi/10.1093/bib/bbad087/7077274?redirectedFrom=fulltext&login=false) (March 2013).
 
 ## Pre-assembly process
 
