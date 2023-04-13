@@ -4,6 +4,7 @@ Available tools:
 * [Prokka](https://github.com/tseemann/prokka)
 * [Prodigal](https://github.com/hyattpd/Prodigal)
 * [Bakta](https://github.com/oschwengers/bakta)
+* [Galba](https://github.com/Gaius-Augustus/GALBA) [eukaryotic]
 
 [A review of multiple tools](https://academic.oup.com/bioinformatics/article/38/5/1198/6454948) [March 2022].
 
