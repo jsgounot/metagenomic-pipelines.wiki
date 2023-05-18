@@ -1,4 +1,30 @@
-Fasta file compression for storage purpose. Three main options:
+Compression of fasta file is as expected a very well-studied field with a lot of options.
+We can roughly set some main aspects when considering fasta compression tool:
+* Whether you're interested to compress only one fasta or a large number
+* What kind of organism, the type of sequence (genes, genomes) and the quality (MAGs, scaffold, chromosome)
+* Need of a reference genome or not for compression and decompression
+* Speed vs compression ratio
+
+## Multi-fasta compression
+
+Very limited list of recent tools:
+* [GDC 2: Compression of large collections of genomes](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4479802/): Genome must be good quality
+* [AGC: Assembled Genomes Compressor](https://github.com/refresh-bio/agc): Lower quality must reference genome needed
+* [GeCo3: Efficient DNA sequence compression with neural networks](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7657843/): Good but slow
+* [MBGC: Multiple Bacteria Genome Compressor](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8848312/): My personal favorite 
+
+From my very limited experimentation, MBGC is the fastest (multi-threadable), available on conda an show the best compression ratio. It also allow you to uncompress using a pattern.
+
+|        | Dataset1 (58 strains) | Dataset2 (200 strains) |
+|--------|-----------------------|------------------------|
+| Raw    | 220M                  | 976M                   |
+| Tar.gz | 67M                   | 299M                   |
+| AGC    | 42M                   | 60M                    |
+| MBGC   | 9.4M                  | 12M                    |
+
+## Single fasta compression
+
+Three main options:
 * Raw fasta without compression
 * Gzipped fasta
 * 2bit compression ([this](https://anaconda.org/bioconda/ucsc-fatotwobit) and [this](https://anaconda.org/bioconda/ucsc-twobittofa))
