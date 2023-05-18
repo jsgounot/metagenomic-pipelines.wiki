@@ -24,6 +24,19 @@ From my very limited experimentation, MBGC is the fastest (multi-threadable), av
 | AGC    | 42M                   | 60M                    |
 | MBGC   | 9.4M                  | 12M                    |
 
+**Compression using MBCG**
+
+Conda install
+```
+mamba install -c bioconda mbgc 
+```
+
+Usage
+```
+ls -d path/to/your/fasta > seqs.merged.flist.txt
+mbgc -c {mode} -t {threads} flist.txt archive.mbgc
+```
+
 ## Single fasta compression
 
 Three main options:
