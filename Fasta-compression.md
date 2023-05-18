@@ -13,7 +13,7 @@ Very limited list of recent tools:
 * [GeCo3: Efficient DNA sequence compression with neural networks](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7657843/): Good but slow
 * [MBGC: Multiple Bacteria Genome Compressor](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8848312/): My personal favorite 
 
-From my very limited experimentation, MBGC is the fastest (multi-threadable), available on conda an show the best compression ratio. It also allow you to uncompress using a pattern.
+From my very limited experimentation, MBGC is the fastest (multi-threadable), available on conda an show the best compression ratio. It also allows you to uncompress using a pattern.
 
 |        | Dataset1 (58 strains) | Dataset2 (200 strains) |
 |--------|-----------------------|------------------------|
