@@ -7,6 +7,8 @@ We can roughly set some main aspects when considering fasta compression tool:
 
 ## Multi-fasta compression
 
+One important factor to consider is the composition of your dataset: Same species or not? Compression of a bunch of strains from the species is not the same thing than compressing a dataset of different species.
+
 Very limited list of recent tools:
 * [GDC 2: Compression of large collections of genomes](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4479802/): Genome must be good quality
 * [AGC: Assembled Genomes Compressor](https://github.com/refresh-bio/agc): Lower quality must reference genome needed
