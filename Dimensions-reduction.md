@@ -46,8 +46,10 @@ With a distance matrix as input
 from skbio.stats.ordination import pcoa
 
 names = dfmatrix.columns
+
 # number of dimensions can be higher but not lower than 3
-r = pcoa(distances, number_of_dimensions=3)
+# if your matrix is not symmetrical, check below
+r = pcoa(dfmatrix, number_of_dimensions=3)
 
 res = r.samples.copy()
 res['genomes'] = names
@@ -65,6 +67,17 @@ graph.ax.set_ylabel(labels['PC2'])
 
 graph.set_size_inches(6, 6)
 graph.tight_layout()
+```
+
+PCoA needs your matrix to be symmetrical. This is not the case for all distance calculation (like fastANI or mummer distances) where `dist(query,ref) != dist(ref,query)` is quite usual. Here is a code to make your matrix symmetrical using the average distance between pairs:
+
+```python3
+sym_matrix = dfmatrix.values
+average_tri = (np.triu(dfmatrix, 1) + np.tril(dfmatrix).T) / 2
+sym_matrix = average_tri + average_tri.T
+
+sym_matrix = pd.DataFrame(index=dfmatrix.index, columns=dfmatrix.columns, data=sym_matrix)
+sym_matrix
 ```
 
 ### Code example for scikit
