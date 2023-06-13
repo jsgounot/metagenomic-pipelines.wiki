@@ -19,14 +19,14 @@ I produced a [Snakemake pipeline](https://github.com/jsgounot/BioScripts/tree/ma
 
 **About NanoSpring**
 
-This tool has a brother for Nanopore reads: [NanoSpring](https://github.com/qm2/NanoSpring). Note that NanoSpring compress only sequences and not header or quality score, which is very weird to me.
+This tool has a brother for Nanopore reads: [NanoSpring](https://github.com/qm2/NanoSpring). Note that **NanoSpring compress only sequences and not header or quality score**, which is very weird to me.
 
 I tried with one file:
 - Fastq.gz: 12G
 - Fastq.gz (with only sequences): 3.5G
 - NanoSpring: 2G
 
-Note that NanoSpring took about **12H** with **16CPUs** to be able to produce the compressed file. Decompression is very fast (<2m).
+NanoSpring used to took about **12H** with **16CPUs** to be able to produce the compressed file. This has been fixed with version 0.2. Decompression is very fast (<2m). 
 
 #### Illumina vs Nanopore
 
@@ -37,6 +37,10 @@ The compression rate might be much better with some tools depending of your data
 ### Other tools and reviews :
 
 * [This (old) subject on biostar](https://www.biostars.org/p/163645/)
+
+#### Colord
+
+[Colord](https://github.com/refresh-bio/CoLoRd) looks nice too. It works well but you need to be sure to use the `-q org` to keep the original sequence quality. I ran it on one nanopore file with the best compression level `-p ratio` and obtains a compression ratio of 1.5 compared to the original gz file, so a little bit worse than what Spring does.
 
 #### [lfqc](https://github.com/mariusmni/lfqc) **[bad]**
 
