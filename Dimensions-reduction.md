@@ -73,7 +73,7 @@ PCoA needs your matrix to be symmetrical. This is not the case for all distance 
 
 ```python3
 sym_matrix = dfmatrix.values
-average_tri = (np.triu(dfmatrix, 1) + np.tril(dfmatrix).T) / 2
+average_tri = (np.triu(dfmatrix, 1) + np.tril(dfmatrix.T)) / 2
 sym_matrix = average_tri + average_tri.T
 
 sym_matrix = pd.DataFrame(index=dfmatrix.index, columns=dfmatrix.columns, data=sym_matrix)
