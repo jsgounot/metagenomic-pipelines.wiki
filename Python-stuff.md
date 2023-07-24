@@ -1,5 +1,7 @@
 A page where I just write down nice python stuff I want to remember
 
+A nice general [cheat sheet](https://gto76.github.io/python-cheatsheet/).
+
 ### Easy concurrent threads
 
 In this case I tried to make a Counter of list of kmer stored in multiple files. A thread is create for each file which parse and create a counter. The concurrent executor take care of taking each result whenever it's done and merge it to the main counter. [More here](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ProcessPoolExecutor).
