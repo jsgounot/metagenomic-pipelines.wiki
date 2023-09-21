@@ -11,7 +11,7 @@ One important factor to consider is the composition of your dataset: Same specie
 
 Very limited list of recent tools:
 * [GDC 2: Compression of large collections of genomes](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4479802/): Genome must be good quality
-* [AGC: Assembled Genomes Compressor](https://github.com/refresh-bio/agc): Lower quality must reference genome needed
+* [AGC: Assembled Genomes Compressor](https://github.com/refresh-bio/agc): Lower quality but reference genome needed
 * [GeCo3: Efficient DNA sequence compression with neural networks](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7657843/): Good but slow
 * [MBGC: Multiple Bacteria Genome Compressor](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8848312/): My personal favorite 
 
