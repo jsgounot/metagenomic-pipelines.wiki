@@ -43,3 +43,4 @@ Mapping reads using `minimap2` for example (long or short) and detecting multi-m
 ### Statistics
 
 * [A Practical Guide to Statistical Power and Sample Size Calculations in R](https://cran.r-project.org/web/packages/pwrss/vignettes/examples.html).
+* [When to use t-test vs MWU](https://stats.stackexchange.com/questions/151663/normality-and-when-to-use-t-test-vs-mann-whitney-u-test)
