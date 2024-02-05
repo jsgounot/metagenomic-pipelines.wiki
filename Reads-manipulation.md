@@ -99,26 +99,16 @@ import numpy as np
 import bionumpy as bnp
 import pandas as pd
 
-df = []
+@bnp.streamable()
+def reads_stat(chunk):
+    p = 10 ** (chunk.quality / -10)
+    p = -10 * np.log10(np.mean(p, axis=1))
+    return [str(e) for e in chunk.name], chunk.sequence.shape[1], p
 
 fname = './data/test.fastq.gz'
-with bnp.open(fname) as f:
-    
-    for chunk in f:
-
-        # Average basecall quality of a read
-        p = 10 ** (chunk.quality / -10)
-        p = -10 * np.log10(np.mean(p, axis=1))
-
-        df.append(pd.DataFrame(
-            {
-                'names': [str(e) for e in chunk.name],
-                'length': chunk.sequence.shape[1],
-                'quality': p
-            }
-        ))
-
-df = pd.concat(df)
+s = reads_stat(bnp.open(fname).read_chunks())
+cnames = ['name', 'size', 'quality']
+df = pd.DataFrame({cnames[idx]: [e for l in c for e in l] for idx, c in enumerate(zip(* s))})
 df
 ```
 
