@@ -70,7 +70,7 @@ outfile.close()
 
 ### Basic reads stats using [bionumpy](https://bionumpy.github.io/bionumpy/menu.html)
 
-Done on version 0.2.11, 3 time faster than my regular python code.
+Done on version 0.2.11, 3 time faster than my regular python code. This is a version that capture all individual bases, check out code under for a more useful implementation.
 
 ```python3
 from collections import Counter
@@ -79,15 +79,53 @@ import numpy as np
 
 counter_array = lambda array: Counter(dict(zip(* np.unique(array, return_counts=True))))
 
-f = bnp.open(fname)
-quality = Counter()
-size    = Counter()
+with bnp.open(fname) as f:
+    quality = Counter()
+    size    = Counter()
 
-for chunk in f:
-    quality += counter_array(chunk.quality)
-    size    += counter_array(chunk.sequence.shape[1])
+    for chunk in f:
+        quality += counter_array(chunk.quality)
+        size    += counter_array(chunk.sequence.shape[1])
     
 print (quality, size)
+```
+
+**Better implementation and important note on read quality**
+
+Mean **read** quality is **not** the mean of its Q scores, [as explained here](https://gigabaseorgigabyte.wordpress.com/2017/06/26/averaging-basecall-quality-scores-the-right-way/). You first need to transform your QScore to base-calling error probabilities and re-encode your mean probability to a QScore. Here is an implementation with pandas:
+
+```python
+import numpy as np
+import bionumpy as bnp
+import pandas as pd
+
+df = []
+
+fname = './data/test.fastq.gz'
+with bnp.open(fname) as f:
+    
+    for chunk in f:
+
+        # Average basecall quality of a read
+        p = 10 ** (chunk.quality / -10)
+        p = -10 * np.log10(np.mean(p, axis=1))
+
+        df.append(pd.DataFrame(
+            {
+                'names': [str(e) for e in chunk.name],
+                'length': chunk.sequence.shape[1],
+                'quality': p
+            }
+        ))
+
+df = pd.concat(df)
+df
+```
+
+**Similar to read quality, mean dataset quality must be processed the same way**. Therefore, mean read**s** quality is:
+
+```python
+-10 * np.log10(np.mean((10 ** (df['quality'] / -10))))
 ```
 
 ### QScore basic manipulation
