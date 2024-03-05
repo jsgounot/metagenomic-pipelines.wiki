@@ -76,6 +76,16 @@ sdf = sdf[sdf['sample'] != sdf['sample2']]
 sdf.head()
 ```
 
+[Update] A cleaner way to do last code block:
+
+```python3
+sdf = pd.DataFrame(squareform(pdist(sdf.T.values, 'braycurtis')), index=sdf.columns, columns=sdf.columns)
+sdf = sdf.where(np.triu(np.ones(sdf.shape)).astype(bool))
+sdf = sdf.stack().reset_index()
+sdf.columns = ['sample1', 'sample2', 'distance']
+sdf = sdf[sdf['sample1'] != sdf['sample2']]
+```
+
 And you're done!
 
 ## Resources
