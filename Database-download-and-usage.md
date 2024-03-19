@@ -202,5 +202,5 @@ You can then use the profile for queries:
 ```bash
 aws s3 ls s3://<S3_BUCKET_NAME>/<PATH> --profile <PROFILE_NAME>
 aws s3 cp <LOCAL_FILE> s3://<S3_BUCKET_NAME>/<PATH> --recursive --profile <PROFILE_NAME>
-aws s3 sync <LOCAL_FILE> s3://<S3_BUCKET_NAME>/<PATH> --recursive --profile <PROFILE_NAME>
+aws s3 sync <LOCAL_FILE> s3://<S3_BUCKET_NAME>/<PATH> --profile <PROFILE_NAME>
 ```
