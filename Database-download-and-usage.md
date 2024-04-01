@@ -1,6 +1,6 @@
 # SRA
 
-## Simple way to retrieve fastq files directly
+## Simple way to retrieve fastq files directly from ENA
 
 1. Download [fqq](https://github.com/pachterlab/ffq)
 2. On the SRA website, search for you runs and retrieve accession list (`send to / File / accession list`)
