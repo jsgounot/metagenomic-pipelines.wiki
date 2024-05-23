@@ -2,7 +2,7 @@ A page where I just write down nice python stuff I want to remember
 
 A nice general [cheat sheet](https://gto76.github.io/python-cheatsheet/).
 
-### Some color palette
+### Some color palettes
 
 #### Number 1
 - ![#000000](https://placehold.co/15x15/000000/000000.png) `#000000`
