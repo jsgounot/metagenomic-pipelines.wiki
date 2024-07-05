@@ -46,3 +46,16 @@ with open(snakemake.output[0], 'w') as f:
 	for key in sorted(main_counter):
 		f.write(f'{key}\t{main_counter[key]}\n')
 ```
+
+### Easy python fasta parser
+
+```
+def fasta_iter(fname):
+    keyfun = lambda line: line[0] == '>'
+    with open(fname) as f:
+        faiter = (x[1] for x in groupby(f, keyfun))
+        for header in faiter:
+            header = next(header)[1:].strip()
+            seq = ''.join(s.strip() for s in next(faiter))
+            yield header, seq
+```
