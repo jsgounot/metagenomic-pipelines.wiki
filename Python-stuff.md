@@ -49,7 +49,9 @@ with open(snakemake.output[0], 'w') as f:
 
 ### Easy python fasta parser
 
-```
+```python3
+from itertools import groupby
+
 def fasta_iter(fname):
     keyfun = lambda line: line[0] == '>'
     with open(fname) as f:
