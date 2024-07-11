@@ -8,6 +8,8 @@ Several aspects to consider:
 * Should be able to handle fastq.gz input
 * Need to check that output == input (using zcmp or cmp)
 
+[See this post](https://github.com/mbhall88/compression_benchmark).
+
 ### What I am currently using
 
 I'm using [Spring](https://github.com/shubhamchandak94/Spring) for now. It allows both short and long reads. I do not use NanoSpring though (see below why). 
