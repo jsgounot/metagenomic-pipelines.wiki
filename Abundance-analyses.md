@@ -15,6 +15,7 @@ Classification tools aim to provide an accurate estimation of the species conten
 * [Kraken2](http://ccb.jhu.edu/software/kraken2/) ([paper 1](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1891-0), [paper 2](http://genomebiology.com/2014/15/3/R46)) and [Bracken](http://ccb.jhu.edu/software/bracken/) ([paper](https://peerj.com/articles/cs-104/))
 * [Metaphlan](https://huttenhower.sph.harvard.edu/metaphlan/) ([paper](https://doi.org/10.1101/2020.11.19.388223))
 * [Kaiju](https://github.com/bioinformatics-centre/kaiju) ([paper](https://www.nature.com/articles/ncomms11257))
+* [Sylph](https://github.com/bluenote-1577/sylph)
 
 Key aspects: Metaphlan is supposed to be more sensitive and allow to precisely identified reads linked to one species. Moreover it takes into account the reference size in the abundance calculation. On the other hand, Kraken and Bracken allow to quickly build reference database ([see here](https://github.com/jsgounot/BioScripts/tree/main/Kraken2/DBBuilder)).
 
