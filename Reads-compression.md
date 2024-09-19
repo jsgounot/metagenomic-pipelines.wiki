@@ -8,7 +8,7 @@ Several aspects to consider:
 * Should be able to handle fastq.gz input
 * Need to check that output == input (using zcmp or cmp)
 
-[See this post](https://github.com/mbhall88/compression_benchmark).
+[See this post](https://github.com/mbhall88/compression_benchmark) and [this one](https://github.com/godotgildor/fastq_compression_comparison).
 
 ### What I am currently using
 
