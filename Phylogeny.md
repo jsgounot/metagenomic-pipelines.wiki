@@ -12,6 +12,10 @@ Phylogenetic placement / or identification of your MAGs.
 
 * [GTDB Tk](https://github.com/Ecogenomics/GTDBTk)
 
+### Tools that could be tested instead:
+
+* [CAT_pack](https://github.com/MGXlab/CAT_pack)
+
 ***
 
 ## GTDBTk [`classify_wf`](https://ecogenomics.github.io/GTDBTk/commands/classify_wf.html)
