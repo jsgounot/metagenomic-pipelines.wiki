@@ -7,6 +7,7 @@ Available tools:
 * [Galba](https://github.com/Gaius-Augustus/GALBA) [eukaryotic]
 
 [A review of multiple tools](https://academic.oup.com/bioinformatics/article/38/5/1198/6454948) [March 2022].
+[Regarding pseudo-genes](https://bitsandbugs.org/2024/11/12/comparison-of-pseudogene-finding-software/).
 
 ### Pathway analysis
 
