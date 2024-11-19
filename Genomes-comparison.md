@@ -5,6 +5,14 @@
 * [bindash](https://github.com/zhaoxiaofei/BinDash): Fast and precise comparison of genomes and metagenomes (in the order of terabytes) on a typical personal laptop.
 * [sourmash](https://sourmash.readthedocs.io/en/latest/): Another potential Mash successor. Allows containment and use kmer abundance to estimate species or reads abundance. Easier way to include new species to existing database.
 
+### ANI to global alignment
+
+While kmer based ANI calculation are important for large dataset, global alignments provide a more reliable values, especially for close genomes. To minimize the number of pairwise global alignment, we can use an approach similar to [drep](https://github.com/MrOlm/drep), like [this pipeline](https://github.com/jsgounot/SkANI2Mummer).
+
+-------------
+
+## Archive part
+
 ### About mash
 
 The easy way to run mash, given a list of MAGs
