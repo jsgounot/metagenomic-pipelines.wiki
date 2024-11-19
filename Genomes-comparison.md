@@ -7,7 +7,7 @@
 
 ### ANI to global alignment
 
-While kmer based ANI calculation are important for large dataset, global alignments provide a more reliable values, especially for close genomes. To minimize the number of pairwise global alignment, we can use an approach similar to [drep](https://github.com/MrOlm/drep), like [this pipeline](https://github.com/jsgounot/SkANI2Mummer).
+While kmer based ANI calculation are important for large dataset, global alignments provide a more reliable values, especially for close genomes. To minimize the number of pairwise global alignments, we can use an approach similar to [drep](https://github.com/MrOlm/drep), like [this pipeline](https://github.com/jsgounot/SkANI2Mummer) that run SkANI and then Mummer4 for selected pair with ANI < X.
 
 -------------
 
