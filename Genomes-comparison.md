@@ -2,7 +2,7 @@
 
 * [skani](https://github.com/bluenote-1577/skani): The last ANI tool designed by Jim. **Just use this for now**.
 * [mash](https://github.com/marbl/Mash): The standard fast genome and metagenome distance estimation using MinHash.
-* [bindash](https://github.com/zhaoxiaofei/BinDash): Fast and precise comparison of genomes and metagenomes (in the order of terabytes) on a typical personal laptop. **Potential mash successor**.
+* [bindash](https://github.com/zhaoxiaofei/BinDash): Fast and precise comparison of genomes and metagenomes (in the order of terabytes) on a typical personal laptop.
 * [sourmash](https://sourmash.readthedocs.io/en/latest/): Another potential Mash successor. Allows containment and use kmer abundance to estimate species or reads abundance. Easier way to include new species to existing database.
 
 ### About mash
