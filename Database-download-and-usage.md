@@ -105,7 +105,17 @@ Use [NCBI dataset](https://www.ncbi.nlm.nih.gov/datasets/) like suggested [here]
 
 ## To download species or genus specific genomes
 
-[ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): Scripts to download genomes from the NCBI FTP servers.
+You can do it with the dataset tool as well. I recommend using the `dehydrated` command line first as suggested in the [doc](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/how-tos/genomes/large-download/)
+
+```
+datasets download genome accession GCF_000001405.40 --dehydrated --filename human_GRCh38_dataset.zip
+unzip human_GRCh38_dataset.zip -d my_human_dataset
+datasets rehydrate --directory my_human_dataset/
+```
+
+That will first download the metadata without the genomes and then download the genomes file during the `rehydrate` process. Note that you can use `--gzip` with the rehydrate command, while the `download` command from dataset download genomes in plain fasta format.
+
+Otherwise, [ncbi-genome-download](https://github.com/kblin/ncbi-genome-download): Scripts to download genomes from the NCBI FTP servers.
 
 Example:
 
