@@ -74,6 +74,22 @@ def read_from_tar(fname, pattern, sfun=None, ** kwargs):
     return pd.concat(df)
 ```
 
+Same thing but for json files
+
+```python
+
+def read_json_from_tar(fname, pattern, sfun=None, ** kwargs):
+    data = {}
+    with tarfile.open(fname, "r:*") as tar:
+        for fname in tar.getnames():
+            #print (fname)
+            if fnmatch.fnmatch(fname, pattern):
+                jdata = json.load(tar.extractfile(fname))
+                if sfun: fname = sfun(fname)
+                data[fname] = jdata                 
+    return data
+```
+
 Read from scp
 
 ```python
