@@ -1,6 +1,6 @@
 # Tree builder
 
-* [IQTree](http://www.iqtree.org/)
+* [IQTree](http://www.iqtree.org/) and the python binding [here](https://github.com/iqtree/piqtree).
 * [fastree](http://www.microbesonline.org/fasttree/)
 * [raxml-ng](https://github.com/amkozlov/raxml-ng)
 
