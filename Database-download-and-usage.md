@@ -10,7 +10,7 @@
 
 ```
 ffq -o [JSON_PATH] [IDENTIFIER(S)]
-``
+```
 
 2. Download your fastq metadata
 
