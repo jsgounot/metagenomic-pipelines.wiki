@@ -7,20 +7,26 @@
 ## Simple way to retrieve fastq files directly from ENA
 
 1. Download [fqq](https://github.com/pachterlab/ffq)
-2. On the SRA website, search for you runs and retrieve accession list (`send to / File / accession list`)
-3. Generate a json runs metadata file from you accessions list
 
 ```
-ffq -o [JSON_PATH] [SRRS]
+ffq -o [JSON_PATH] [IDENTIFIER(S)]
+``
+
+2. Download your fastq metadata
+
+2.1. Search for your **study** (and not bioproject), that can be find looking at one specific and run the ffq command line:
+
+```
+ffq -o acclist.json ERP142384
 ```
 
-Example:
+2.2. Or you can search for you runs and retrieve accession list (`send to / File / accession list`) and generate a json runs metadata file from you accessions list:
 
 ```
 ffq -o acclist.json SRR7585899 SRR7585900 SRR7585901
 ```
 
-4. Download all reads using [axel](https://github.com/axel-download-accelerator/axel) and a simple python script
+3. Download all reads using [axel](https://github.com/axel-download-accelerator/axel) and a simple python script
 
 ```python3
 import json
