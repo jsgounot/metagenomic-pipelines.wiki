@@ -18,6 +18,18 @@ A nice general [cheat sheet](https://gto76.github.io/python-cheatsheet/).
 cpal = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 ```
 
+#### Number 2
+
+- ![#626CB2](https://placehold.co/15x15/626CB2/626CB2.png) `#626CB2`
+- ![#EF573E](https://placehold.co/15x15/EF573E/EF573E.png) `#EF573E`
+- ![#43BB91](https://placehold.co/15x15/43BB91/43BB91.png) `#43BB91`
+- ![#8B69AE](https://placehold.co/15x15/8B69AE/8B69AE.png) `#8B69AE`
+- ![#F9A05C](https://placehold.co/15x15/F9A05C/F9A05C.png) `#F9A05C`
+- ![#48C6E7](https://placehold.co/15x15/48C6E7/48C6E7.png) `#48C6E7`
+
+```python3
+cpal = ['#626CB2', '#EF573E', '#43BB91', '#8B69AE', '#F9A05C', '#48C6E7']
+```
 ### Easy concurrent threads
 
 In this case I tried to make a Counter of list of kmer stored in multiple files. A thread is create for each file which parse and create a counter. The concurrent executor take care of taking each result whenever it's done and merge it to the main counter. [More here](https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ProcessPoolExecutor).
