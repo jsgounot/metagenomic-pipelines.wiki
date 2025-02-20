@@ -1,3 +1,6 @@
+### All-in-one packages / pipelines
+* [EasyMetagenome](https://onlinelibrary.wiley.com/doi/full/10.1002/imt2.70001): A user-friendly and flexible pipeline for shotgun metagenomic analysis in microbiome research
+
 ### PanGenome construction and comparison
 
 * [Roary](https://academic.oup.com/bioinformatics/article/31/22/3691/240757): rapid large-scale prokaryote pan genome analysis 
