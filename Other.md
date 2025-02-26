@@ -1,6 +1,6 @@
 ### All-in-one packages / pipelines
 * [EasyMetagenome](https://onlinelibrary.wiley.com/doi/full/10.1002/imt2.70001): A user-friendly and flexible pipeline for shotgun metagenomic analysis in microbiome research
-* [mettannotator](https://github.com/EBI-Metagenomics/mettannotator)
+* [mettannotator](https://github.com/EBI-Metagenomics/mettannotator) is a bioinformatics pipeline that generates an exhaustive annotation of prokaryotic genomes using existing tools (ENA)
 
 ### PanGenome construction and comparison
 
