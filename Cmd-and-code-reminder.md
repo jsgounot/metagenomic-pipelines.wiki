@@ -111,3 +111,63 @@ class Client():
         sftp.close()
         return dataframe
 ```
+
+Distance based clustering with matrix filling
+
+```python
+from itertools import batched
+from itertools import combinations_with_replacement as cwr
+from sklearn.cluster import AgglomerativeClustering as AC
+
+def make_matrix(df, index, columns, values, diag=0, other=1):
+    inames = set(df[index])
+    cnames = set(df[columns])
+    mixed  = sorted(inames | cnames)
+
+    if len(df) != len(df.drop_duplicates([index, columns])):
+        raise Exception('Some pair contains more than on value, check for duplicates.')
+    
+    sdf = df[[index, columns, values]]
+    sdf[index], sdf[columns] = sdf[[index, columns]].min(axis=1), sdf[[index, columns]].max(axis=1)
+    
+    rows = batched((
+        {
+            index: i, columns: c,
+            values: diag if i == c else other
+        } 
+        for i, c in cwr(mixed, 2)
+        ), n=10000)
+
+    for batch in rows:
+        batch = pd.DataFrame(batch)
+        sdf = pd.concat([sdf, batch]).drop_duplicates(
+            [index, columns], keep='first')
+    
+    get_one = lambda values: next(iter(values))
+    
+    omat = pd.pivot_table(
+        sdf,
+        index=index, columns=columns, values=values,
+        aggfunc=get_one
+    )
+
+    mat = omat.values
+    mat = (np.triu(mat, 1) + np.tril(mat.T)) / 2
+    mat = mat + mat.T
+
+    return pd.DataFrame(index=omat.index, columns=omat.columns, data=mat)
+
+def make_clustering(df, index, columns, values, ** kwargs):
+    matrix = make_matrix(df, index=index, columns=columns, values=values)
+    clustering = AC(n_clusters=None, compute_full_tree=True, 
+                    metric='precomputed', ** kwargs).fit_predict(matrix)
+
+    return {
+        genome: cid
+        for genome, cid in zip(matrix.index, clustering)        
+    }
+
+# Assuming you have a sparse wide dataframe `df`
+make_clustering(df, 'index', 'column', 'value', distance_threshold=0.05, linkage='single')
+print (len(clusters), len(clusters.values()))
+```
