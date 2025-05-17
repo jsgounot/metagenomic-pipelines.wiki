@@ -169,5 +169,5 @@ def make_clustering(df, index, columns, values, ** kwargs):
 
 # Assuming you have a sparse wide dataframe `df`
 make_clustering(df, 'index', 'column', 'value', distance_threshold=0.05, linkage='single')
-print (len(clusters), len(clusters.values()))
+print (len(clusters), len(set(clusters.values())))
 ```
