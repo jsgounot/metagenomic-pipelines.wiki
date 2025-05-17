@@ -125,7 +125,7 @@ def make_matrix(df, index, columns, values, diag=0, other=1):
     mixed  = sorted(inames | cnames)
 
     if len(df) != len(df.drop_duplicates([index, columns])):
-        raise Exception('Some pair contains more than on value, check for duplicates.')
+        raise Exception('Some pair contains more than one value, check for duplicates.')
     
     sdf = df[[index, columns, values]]
     sdf[index], sdf[columns] = sdf[[index, columns]].min(axis=1), sdf[[index, columns]].max(axis=1)
