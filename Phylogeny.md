@@ -69,3 +69,84 @@ def getspecies(cl):
 df['species'] = df['classification'].apply(getspecies)
 print (df)
 ```
+
+## Making a tree from a distance matrix
+
+Assuming you have a distance matrix (using [[mummer](https://github.com/jsgounot/SkANI2Mummer)](https://github.com/jsgounot/SkANI2Mummer) for example). Then the easiest way to make a tree in python is using biopython and [[toytree](https://github.com/eaton-lab/toytree)](https://github.com/eaton-lab/toytree).
+
+Making the tree:
+
+```python
+from Bio import Phylo
+from Bio.Phylo.TreeConstruction import DistanceMatrix, DistanceCalculator
+from Bio.Phylo.TreeConstruction import DistanceTreeConstructor
+
+fname = 'path/skani2mummer.out.tsv.gz'
+df = pd.read_csv(fname, sep='\t')
+
+def checkone(values):
+    assert len(values) == 1
+    return list(values)[0]
+
+def get_name(path):
+		raise Exception('To fill') # TO REPLACE
+    
+df['Ref_name'] = df['Ref_file'].apply(get_name)
+df['Query_name'] = df['Query_file'].apply(get_name)
+df['mean_identity'] = (df['mummer_avg_identity1'] + df['mummer_avg_identity2']) / 2
+
+sdf = df[['Ref_name', 'Query_name', 'mean_identity']]
+rev = sdf.copy()
+rev['Ref_name'], rev['Query_name'] = rev['Query_name'], rev['Ref_name']
+
+dia = pd.DataFrame([
+    {'Query_name': name, 'Ref_name': name, 'mean_identity': 100}
+    for name in set(df['Ref_name']) | set(df['Query_name'])
+])
+
+sdf = pd.concat((sdf, rev, dia))
+dfmatrix = sdf.pivot_table(index='Ref_name', columns='Query_name', values='mean_identity', aggfunc=checkone)
+dfmatrix = 100 - dfmatrix
+
+# -----------------------------------------------------------------------------
+# Make the tree
+
+matrix = [value[:idx+1]
+    for idx, value in enumerate(dfmatrix.values.tolist())]
+
+dm = DistanceMatrix(list(dfmatrix.columns), matrix)
+
+calculator = DistanceCalculator('identity')
+tree = DistanceTreeConstructor(calculator).nj(dm)
+
+for clade in tree.get_nonterminals() :
+    if np.isnan(clade.branch_length):
+        clade.branch_length = 0
+        
+for clade in tree.get_terminals() :
+    if np.isnan(clade.branch_length):
+        clade.branch_length = 0
+
+tree_fname = 'path/out.tree.newick'
+Phylo.write(tree, tree_fname, "newick")
+
+tree
+```
+
+Draw the tree
+
+```python
+rtre = toytree.tree(tree_fname)
+
+# TO REPLACE
+def get_color(node_name):
+    if node_name == 'Something':
+        return '#808FC3'
+
+mask = [node.name.startswith('Inner') == False for node in rtre.get_nodes()]
+color = [get_color(node.name) for node in rtre.get_nodes()]
+canvas, axes, mark = rtre.draw(layout='unr', tip_labels=False, node_sizes=10, node_mask=mask, node_colors=color)
+toytree.save(canvas, "./drawing.pdf")
+
+canvas
+```
