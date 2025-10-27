@@ -72,7 +72,7 @@ print (df)
 
 ## Making a tree from a distance matrix
 
-Assuming you have a distance matrix (using [[mummer](https://github.com/jsgounot/SkANI2Mummer)](https://github.com/jsgounot/SkANI2Mummer) for example). Then the easiest way to make a tree in python is using biopython and [[toytree](https://github.com/eaton-lab/toytree)](https://github.com/eaton-lab/toytree).
+Assuming you have a distance matrix (using [mummer](https://github.com/jsgounot/SkANI2Mummer)for example). Then the easiest way to make a tree in python is using biopython and [toytree](https://github.com/eaton-lab/toytree).
 
 Making the tree:
 
