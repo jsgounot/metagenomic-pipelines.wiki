@@ -4,6 +4,11 @@
 * [fastree](http://www.microbesonline.org/fasttree/)
 * [raxml-ng](https://github.com/amkozlov/raxml-ng)
 
+# Online phylogenetic tool
+
+* [PhyloWeaver](https://yawak.jp/PhyloWeaver/)
+* [iTol](https://itol.embl.de/)
+
 # Genome phylogenetic placement
 
 Phylogenetic placement / or identification of your MAGs.
