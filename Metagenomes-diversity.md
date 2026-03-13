@@ -88,6 +88,69 @@ sdf = sdf[sdf['sample1'] != sdf['sample2']]
 
 And you're done!
 
+### Running unifrac with metaphlan
+
+A. Download the newick file corresponding to the metaphlan database used [here](http://cmprod1.cibio.unitn.it/biobakery4/metaphlan_databases/).
+B. Create an environment with [scikit.bio](https://scikit.bio/) and [unifrac](https://github.com/biocore/unifrac)
+C. Merge all your metaphlan data into a single table
+
+Note: The newick file contains the distance between SGB and EUK identifiers, not taxids.
+
+```python3
+import os, glob, gzip
+import pandas as pd
+
+import unifrac
+
+from skbio import read, write
+from skbio.tree import TreeNode
+from skbio.table import Table
+
+bname = os.path.basename
+dname = os.path.dirname
+
+# --------------------------------------------------------
+
+fname = 'mpa_vJun23_CHOCOPhlAnSGB_202403.nwk'
+with open(fname) as f:
+	tree = read(f, format="newick", into=TreeNode)
+	nodes = {str(node.name) for node in tree.traverse()}
+
+
+fname = 'merged.metaphlan.profiles.tsv.gz'
+df = pd.read_csv(fname, sep='\t')
+df = df[df['name'].str.contains('t__')]
+
+df['sid'] = df['lname'].apply(lambda name: name[3:].split('_')[0])
+df['abd2'] = df['abundance'] * 100 / df.groupby(['cohort', 'sample', 'mapper'])['abundance'].transform('sum')
+
+sdf = df[~ df['sid'].isin(nodes)]
+# This is important to check
+print (sdf.groupby('sample')['abd2'].sum().describe())
+
+# here we have two choices:
+# 1. Either we renormalize with the risk that missing nodes are going to shift the distribution for some samples. This can be the case when you have a lot of yeast
+# 2. Or we keep as it is but the sum(abundance) != 100
+df = df[df['sid'].isin(nodes)]
+# df['abd2'] = df['abundance'] * 100 / df.groupby(['cohort', 'sample', 'mapper'])['abundance'].transform('sum')
+
+sdf = df.pivot_table(columns='sample', index='sid', values='abd2', fill_value=0, aggfunc='sum')
+sdf = Table(sdf.values, observation_ids=sdf.index, sample_ids=sdf.columns)
+
+outfile = 'merged.all.sgbid.biom'
+with open(outfile, 'wb') as f:
+	sdf.write(f)
+
+table = outfile
+phylo = 'mpa_vJun23_CHOCOPhlAnSGB_202403.nwk'
+# print (unifrac.generalized.__doc__)
+t = unifrac.generalized(table=table, phylogeny=phylo)
+
+outfile = 'merged.all.sgbid.generalized_unifrac.lsmat'
+with open(outfile, 'w') as f:
+	t.write(f)
+```
+
 ## Resources
 
 ### General informations
