@@ -37,7 +37,7 @@ This is done through the WebIn portal and is pretty straightforward.
 
 ### Register your samples
 
-ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your samples, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications). Fill out the template and send it.
+ENA will offer you to generate a template to fill on the WebIn portal. The easiest is to download the minimum template ([ERC000011](https://www.ebi.ac.uk/ena/browser/view/ERC000011), this link is just a template description, go on the WebIn submission step to download the template). You will also need to identify one taxonomic ID for each of your samples, use [the tree viewer](https://www.ebi.ac.uk/ena/browser/view/408169?show=tax-tree) to explore what seems the most appropriate for your samples. [Read the specific guideline for this step](https://ena-docs.readthedocs.io/en/latest/faq/taxonomy.html#environmental-taxonomic-classifications). Fill out the template and send it, **save the report**.
 
 Note that just by registering your samples these will not be affiliated with a study or any data. The association of samples with a study happens in subsequent steps when you submit sequence data and point to your sample(s) from the experiment object(s).
 
@@ -100,7 +100,19 @@ done
 
 This might take a while since `md5sum` needs to read each file entirely.
 
-#### Creating files list
+#### Uploading reads
+
+Using lftp (can be installed with conda)
+
+```
+lftp webin2.ebi.ac.uk -u [user],[password]
+set ftp:ssl-allow no
+mput *.fastq.gz
+```
+
+#### The old way to upload reads
+
+**Creating files list**
 
 Create a text file containing the filename or full path of every fastq file and md5 file that you wish to upload:
 
@@ -109,11 +121,9 @@ ls -d /full/path/of/your/fastqs/*.fastq.gz > fileslist.txt
 ls -d /full/path/of/your/md5/*.md5 >> fileslist.txt 
 ```
 
-#### Installing ascp
+**Installing and upload data with ascp**
 
 Aspera `ascp` is a commercial file transfer protocol that may provide better transfer speeds than FTP. [Download the aspera CLI here](https://ena-docs.readthedocs.io/en/latest/submit/fileprep/upload.html#using-aspera-ascp-command-line-program). 
-
-#### Upload data over ascp
 
 Go to the folder where files are. One some server, you might need to create a screen to have a stable connection (should not be the case on AWS or Ronin). Save the script below under `ena_submit.exp`  and if needed, install `expect` on your terminal through apt. 
 
