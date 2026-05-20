@@ -112,6 +112,8 @@ mput *.fastq.gz
 
 #### The old way to upload reads
 
+This is much more convulated than lftp and rely on an old version of ascp. Moreover, this does not work for all cluster configuration. If you can make it works with `lftp`, it's better.
+
 **Creating files list**
 
 Create a text file containing the filename or full path of every fastq file and md5 file that you wish to upload:
