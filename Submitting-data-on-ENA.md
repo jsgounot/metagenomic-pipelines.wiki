@@ -86,6 +86,13 @@ ln -s /full/path/of/your/fastqs/*.fastq.gz /temporary/directory/
 #### Create your md5 files (bash)
 
 You should have the command `md5sum`.
+
+All the files 
+
+`md5sum *.fastq.gz > md5sig.txt`
+
+Or one by one
+
 ```
 for fname in /full/path/of/your/fastqs/*.fastq.gz
 do 
@@ -98,7 +105,7 @@ fi
 done
 ```
 
-This might take a while since `md5sum` needs to read each file entirely.
+This might take a while since `md5sum` needs to read each file entirely. MD5 signatures will be required for the fastq submission file, **but you do not need to upload those**.
 
 #### Uploading reads
 
